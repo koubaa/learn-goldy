@@ -1,0 +1,759 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 1180 1050"
+   role="img"
+   aria-labelledby="title desc"
+   version="1.1"
+   id="svg64"
+   sodipodi:docname="21-exchange-seq-withdraw.svg"
+   inkscape:version="1.4.4 (dcaf3e7, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview64"
+     pagecolor="#f0f0f0"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="1"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showguides="true"
+     inkscape:zoom="1.4142136"
+     inkscape:cx="529.97652"
+     inkscape:cy="191.97949"
+     inkscape:window-width="1920"
+     inkscape:window-height="1009"
+     inkscape:window-x="1912"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg64"
+     showgrid="false" />
+  <title
+     id="title">Exchange occurrence: memory withdraw</title>
+  <desc
+     id="desc">Program records a scheme that writes A. There is no bind_withdraw on this branch. Each submit returns f0 : Submission. Host observation is the same >> take grammar as present: f0 >> &*A yields a PendingHostRead, and take() settles a public CPU claim and returns HostView. The in-graph producer of A must complete first. The second submit repeats the occurrence with f1.</desc>
+  <style
+     id="style1">
+    text { font-family: ui-sans-serif, system-ui, sans-serif; fill: #1a1a1a; }
+    .bg { fill: #f0f0f0; }
+    .muted { fill: #5c5c5c; font-size: 11px; }
+    .title { font-size: 14px; font-weight: 600; }
+    .lane { font-size: 12px; font-weight: 600; }
+    .msg { font-size: 11px; }
+    .zone { fill: #e4e4e4; stroke: #3d3d3d; stroke-width: 1.75; }
+    .box { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .node { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .scheme { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .exch { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .wall { stroke: #3d3d3d; stroke-width: 1.75; }
+    .life { stroke: #b0b0b0; stroke-width: 1; }
+    .arrow { fill: none; stroke: #3d3d3d; stroke-width: 1.5; }
+    .arrow-dash { fill: none; stroke: #3d3d3d; stroke-width: 1.5; stroke-dasharray: 5 3; }
+    .chip { fill: #f0f0f0; }
+    .id-mark { font-size: 10px; font-weight: 700; }
+    .id-lit { fill: #1a1a1a; }
+    .chip-zone { fill: #e4e4e4; }
+    .claim-public { fill: #3a9a5c; stroke: #1d4a2e; stroke-width: 1.5; }
+    .claim-private { fill: #c94a4a; stroke: #6b1f1f; stroke-width: 1.5; }
+    .claim-inaugural { fill: #e0b01a; stroke: #7a5c08; stroke-width: 1.5; stroke-dasharray: 4 2.5; }
+    .sep-red { fill: none; stroke: #c94a4a; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .sep-green { fill: none; stroke: #3a9a5c; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .ah { fill: #3d3d3d; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e8e8e8; }
+      .bg { fill: #1c1c1c; }
+      .muted { fill: #a0a0a0; }
+      .zone { fill: #252525; stroke: #c8c8c8; }
+      .box { fill: #2a2a2a; stroke: #c8c8c8; }
+      .node { fill: #2a2a2a; stroke: #c8c8c8; }
+      .scheme { stroke: #c8c8c8; }
+      .exch { fill: #2a2a2a; stroke: #c8c8c8; }
+      .wall { stroke: #c8c8c8; }
+      .life { stroke: #666; }
+      .arrow { stroke: #c8c8c8; }
+      .arrow-dash { stroke: #c8c8c8; }
+      .chip { fill: #1c1c1c; }
+      .id-lit { fill: #1a1a1a; }
+      .chip-zone { fill: #252525; }
+      .claim-public { fill: #4cba72; stroke: #b8f0c8; }
+      .claim-private { fill: #e06666; stroke: #ffc0c0; }
+      .claim-inaugural { fill: #e8c03a; stroke: #ffe9a0; }
+      .sep-red { stroke: #e06666; }
+      .sep-green { stroke: #4cba72; }
+      .ah { fill: #c8c8c8; }
+    }
+  </style>
+  <defs
+     id="defs10">
+    <marker
+       id="arrowhead"
+       markerWidth="8"
+       markerHeight="8"
+       refX="7"
+       refY="4"
+       orient="auto"
+       markerUnits="userSpaceOnUse">
+      <path
+         class="ah"
+         d="M0,0 L8,4 L0,8 z"
+         id="path1" />
+    </marker>
+    <g
+       id="scheme-icon">
+      <line
+         class="arrow"
+         x1="12"
+         y1="27"
+         x2="96"
+         y2="27"
+         marker-end="url(#arrowhead)"
+         id="line1" />
+      <line
+         class="arrow"
+         x1="48"
+         y1="72"
+         x2="124"
+         y2="38"
+         marker-end="url(#arrowhead)"
+         id="line2" />
+      <line
+         class="arrow"
+         x1="72"
+         y1="82"
+         x2="140"
+         y2="82"
+         marker-end="url(#arrowhead)"
+         id="line3" />
+      <line
+         class="arrow"
+         x1="152"
+         y1="27"
+         x2="228"
+         y2="27"
+         marker-end="url(#arrowhead)"
+         id="line4" />
+      <rect
+         class="scheme"
+         x="0"
+         y="0"
+         width="240"
+         height="112"
+         id="rect4" />
+      <polygon
+         class="exch"
+         points="-8,17 -8,37 12,27"
+         id="polygon4" />
+      <polygon
+         class="exch"
+         points="228,17 228,37 248,27"
+         id="polygon5" />
+      <rect
+         class="node"
+         x="96"
+         y="16"
+         width="56"
+         height="22"
+         rx="11"
+         id="rect5" />
+      <rect
+         class="node"
+         x="20"
+         y="72"
+         width="52"
+         height="20"
+         rx="10"
+         id="rect6" />
+      <rect
+         class="node"
+         x="140"
+         y="72"
+         width="52"
+         height="20"
+         rx="10"
+         id="rect7" />
+      <rect
+         class="claim-inaugural"
+         x="114"
+         y="8"
+         width="14"
+         height="14"
+         id="rect8" />
+      <rect
+         class="claim-private"
+         x="32"
+         y="64"
+         width="14"
+         height="14"
+         id="rect9" />
+      <rect
+         class="claim-public"
+         x="152"
+         y="64"
+         width="14"
+         height="14"
+         id="rect10" />
+    </g>
+  </defs>
+  <line
+     class="wall"
+     x1="880"
+     y1="74"
+     x2="880"
+     y2="1014"
+     id="line14" />
+  <rect
+     class="bg"
+     x="0"
+     y="0"
+     width="1180"
+     height="1050"
+     id="rect-bg" />
+  <rect
+     class="zone"
+     x="202.51616"
+     y="25.633522"
+     width="683.97882"
+     height="989.57202"
+     rx="9.9996901"
+     id="rect12" />
+  <line
+     class="life"
+     x1="79.292892"
+     y1="73.129944"
+     x2="79.292892"
+     y2="1014"
+     id="line12" />
+  <line
+     class="life"
+     x1="430"
+     y1="75.958366"
+     x2="430"
+     y2="1014"
+     id="line13" />
+  <line
+     class="life"
+     x1="1040"
+     y1="100"
+     x2="1040"
+     y2="1014"
+     id="line15" />
+  <line
+     class="arrow"
+     x1="79.292892"
+     y1="96.422836"
+     x2="417.29291"
+     y2="96.422836"
+     marker-end="url(#arrowhead)"
+     id="line17" />
+  <line
+     class="arrow-dash"
+     x1="430"
+     y1="196"
+     x2="92"
+     y2="196"
+     marker-end="url(#arrowhead)"
+     id="line20" />
+  <line
+     class="arrow-dash"
+     x1="432.11249"
+     y1="97.659836"
+     x2="496.95306"
+     y2="118.88509"
+     marker-end="url(#arrowhead)"
+     id="line20-8"
+     inkscape:transform-center-x="1.011995"
+     inkscape:transform-center-y="-12.056005" />
+  <line
+     class="arrow-dash"
+     x1="426.7634"
+     y1="93.162003"
+     x2="951.76141"
+     y2="90.133179"
+     marker-end="url(#arrowhead)"
+     id="line20-8-1"
+     inkscape:transform-center-x="8.1938856"
+     inkscape:transform-center-y="1.7203821" />
+  <line
+     class="arrow-dash"
+     x1="501.40359"
+     y1="118.88541"
+     x2="432.12204"
+     y2="186.12392"
+     marker-end="url(#arrowhead)"
+     id="line20-8-5"
+     inkscape:transform-center-x="-1.0813177"
+     inkscape:transform-center-y="-38.191687" />
+  <line
+     class="arrow-dash"
+     x1="430"
+     y1="244.62741"
+     x2="92"
+     y2="244.62741"
+     marker-end="url(#arrowhead)"
+     id="line21" />
+  <line
+     class="arrow"
+     x1="80"
+     y1="270"
+     x2="418"
+     y2="270"
+     marker-end="url(#arrowhead)"
+     id="line22" />
+  <line
+     class="arrow-dash"
+     x1="430"
+     y1="292"
+     x2="92"
+     y2="292"
+     marker-end="url(#arrowhead)"
+     id="line23" />
+  <polyline
+     class="arrow-dash"
+     points="430,322 864,322 864,369"
+     marker-end="url(#arrowhead)"
+     id="polyline23" />
+  <line
+     class="arrow"
+     x1="748"
+     y1="393"
+     x2="836"
+     y2="393"
+     marker-end="url(#arrowhead)"
+     id="line24" />
+  <line
+     class="arrow"
+     x1="80"
+     y1="508"
+     x2="418"
+     y2="508"
+     marker-end="url(#arrowhead)"
+     id="line25" />
+  <line
+     class="arrow-dash"
+     x1="430"
+     y1="534"
+     x2="92"
+     y2="534"
+     marker-end="url(#arrowhead)"
+     id="line26" />
+  <line
+     class="arrow"
+     x1="80"
+     y1="568"
+     x2="1028"
+     y2="568"
+     marker-end="url(#arrowhead)"
+     id="line27" />
+  <line
+     class="arrow-dash"
+     x1="1028"
+     y1="594"
+     x2="92"
+     y2="594"
+     marker-end="url(#arrowhead)"
+     id="line28" />
+  <line
+     class="arrow"
+     x1="80"
+     y1="656"
+     x2="418"
+     y2="656"
+     marker-end="url(#arrowhead)"
+     id="line29" />
+  <line
+     class="arrow-dash"
+     x1="430"
+     y1="678"
+     x2="92"
+     y2="678"
+     marker-end="url(#arrowhead)"
+     id="line30" />
+  <polyline
+     class="arrow-dash"
+     points="430,708 864,708 864,755"
+     marker-end="url(#arrowhead)"
+     id="polyline30" />
+  <line
+     class="arrow"
+     x1="748"
+     y1="779"
+     x2="836"
+     y2="779"
+     marker-end="url(#arrowhead)"
+     id="line31" />
+  <line
+     class="arrow"
+     x1="80"
+     y1="894"
+     x2="418"
+     y2="894"
+     marker-end="url(#arrowhead)"
+     id="line32" />
+  <line
+     class="arrow-dash"
+     x1="430"
+     y1="920"
+     x2="92"
+     y2="920"
+     marker-end="url(#arrowhead)"
+     id="line33" />
+  <line
+     class="arrow"
+     x1="80"
+     y1="954"
+     x2="1028"
+     y2="954"
+     marker-end="url(#arrowhead)"
+     id="line34" />
+  <line
+     class="arrow-dash"
+     x1="1028"
+     y1="980"
+     x2="92"
+     y2="980"
+     marker-end="url(#arrowhead)"
+     id="line35" />
+  <line
+     class="sep-red"
+     x1="24"
+     y1="246"
+     x2="1156"
+     y2="246"
+     id="line36" />
+  <line
+     class="sep-green"
+     x1="24"
+     y1="620"
+     x2="1156"
+     y2="620"
+     id="line37" />
+  <rect
+     class="box"
+     x="23.585787"
+     y="34.301514"
+     width="110"
+     height="36"
+     rx="6"
+     id="rect37" />
+  <rect
+     class="box"
+     x="375"
+     y="38.544155"
+     width="110"
+     height="36"
+     rx="6"
+     id="rect38" />
+  <rect
+     class="box"
+     x="960"
+     y="64"
+     width="160"
+     height="36"
+     rx="6"
+     id="rect39" />
+  <polygon
+     class="exch"
+     points="844,169 892,145 844,121 "
+     id="polygon39"
+     transform="matrix(0.93556346,0,0,0.7145926,57.728552,34.313006)" />
+  <use
+     xlink:href="#scheme-icon"
+     href="#scheme-icon"
+     x="500"
+     y="118"
+     id="use39" />
+  <polygon
+     class="exch"
+     points="844,373 844,413 892,393"
+     id="polygon40" />
+  <use
+     xlink:href="#scheme-icon"
+     href="#scheme-icon"
+     x="500"
+     y="366"
+     id="use40" />
+  <polygon
+     class="exch"
+     points="844,759 844,799 892,779"
+     id="polygon41" />
+  <use
+     xlink:href="#scheme-icon"
+     href="#scheme-icon"
+     x="500"
+     y="752"
+     id="use41" />
+  <text
+     class="title"
+     x="24"
+     y="28"
+     id="text41">Memory withdraw</text>
+  <text
+     class="lane"
+     x="78.585785"
+     y="57.301514"
+     text-anchor="middle"
+     id="text42">Program</text>
+  <text
+     class="lane"
+     x="428.58578"
+     y="60.129944"
+     text-anchor="middle"
+     id="text43">Runtime</text>
+  <text
+     class="lane"
+     x="1040"
+     y="87"
+     text-anchor="middle"
+     id="text45">MemoryExchange</text>
+  <rect
+     class="chip"
+     x="126.7868"
+     y="74.887299"
+     width="63.590836"
+     height="16"
+     id="rect45" />
+  <text
+     class="msg"
+     x="157.87511"
+     y="86.887299"
+     text-anchor="middle"
+     id="text46">record</text>
+  <rect
+     class="chip"
+     x="168"
+     y="178"
+     width="72"
+     height="16"
+     id="rect46" />
+  <text
+     class="msg"
+     x="204"
+     y="190"
+     text-anchor="middle"
+     id="text47">s : Scheme</text>
+  <rect
+     class="chip"
+     x="148.81119"
+     y="223.09189"
+     width="124"
+     height="16"
+     id="rect47" />
+  <text
+     class="msg"
+     x="209.39697"
+     y="234.38477"
+     text-anchor="middle"
+     id="text48">(no bind_withdraw)</text>
+  <rect
+     class="chip"
+     x="116"
+     y="252"
+     width="56"
+     height="16"
+     id="rect48" />
+  <text
+     class="msg"
+     x="144"
+     y="264"
+     text-anchor="middle"
+     id="text49">submit s</text>
+  <rect
+     class="chip"
+     x="100"
+     y="274"
+     width="92"
+     height="16"
+     id="rect49" />
+  <text
+     class="msg"
+     x="146"
+     y="286"
+     text-anchor="middle"
+     id="text50">f0 : Submission</text>
+  <rect
+     class="chip-zone"
+     x="560"
+     y="304"
+     width="80"
+     height="16"
+     id="rect50" />
+  <text
+     class="muted"
+     x="600"
+     y="316"
+     text-anchor="middle"
+     id="text51">publish claim</text>
+  <rect
+     class="chip-zone"
+     x="756"
+     y="375"
+     width="48"
+     height="16"
+     id="rect51" />
+  <text
+     class="msg"
+     x="780"
+     y="387"
+     text-anchor="middle"
+     id="text52">read A</text>
+  <rect
+     class="chip"
+     x="120"
+     y="490"
+     width="56"
+     height="16"
+     id="rect52" />
+  <text
+     class="msg"
+     x="148"
+     y="502"
+     text-anchor="middle"
+     id="text53">f0 >> &*A</text>
+  <rect
+     class="chip"
+     x="92"
+     y="516"
+     width="104"
+     height="16"
+     id="rect53" />
+  <text
+     class="msg"
+     x="144"
+     y="528"
+     text-anchor="middle"
+     id="text54">PendingHostRead</text>
+  <rect
+     class="chip"
+     x="108"
+     y="550"
+     width="76"
+     height="16"
+     id="rect54" />
+  <text
+     class="msg"
+     x="146"
+     y="562"
+     text-anchor="middle"
+     id="text55">take()</text>
+  <rect
+     class="chip"
+     x="100"
+     y="576"
+     width="92"
+     height="16"
+     id="rect55" />
+  <text
+     class="msg"
+     x="146"
+     y="588"
+     text-anchor="middle"
+     id="text56">HostView</text>
+  <rect
+     class="chip"
+     x="116"
+     y="638"
+     width="56"
+     height="16"
+     id="rect56" />
+  <text
+     class="msg"
+     x="144"
+     y="650"
+     text-anchor="middle"
+     id="text57">submit s</text>
+  <rect
+     class="chip"
+     x="100"
+     y="660"
+     width="92"
+     height="16"
+     id="rect57" />
+  <text
+     class="msg"
+     x="146"
+     y="672"
+     text-anchor="middle"
+     id="text58">f1 : Submission</text>
+  <rect
+     class="chip-zone"
+     x="560"
+     y="690"
+     width="80"
+     height="16"
+     id="rect58" />
+  <text
+     class="muted"
+     x="600"
+     y="702"
+     text-anchor="middle"
+     id="text59">publish claim</text>
+  <rect
+     class="chip-zone"
+     x="756"
+     y="761"
+     width="48"
+     height="16"
+     id="rect59" />
+  <text
+     class="msg"
+     x="780"
+     y="773"
+     text-anchor="middle"
+     id="text60">read A</text>
+  <rect
+     class="chip"
+     x="120"
+     y="876"
+     width="56"
+     height="16"
+     id="rect60" />
+  <text
+     class="msg"
+     x="148"
+     y="888"
+     text-anchor="middle"
+     id="text61">f1 >> &*A</text>
+  <rect
+     class="chip"
+     x="92"
+     y="902"
+     width="104"
+     height="16"
+     id="rect61" />
+  <text
+     class="msg"
+     x="144"
+     y="914"
+     text-anchor="middle"
+     id="text62">PendingHostRead</text>
+  <rect
+     class="chip"
+     x="108"
+     y="936"
+     width="76"
+     height="16"
+     id="rect62" />
+  <text
+     class="msg"
+     x="146"
+     y="948"
+     text-anchor="middle"
+     id="text63">take()</text>
+  <rect
+     class="chip"
+     x="100"
+     y="962"
+     width="92"
+     height="16"
+     id="rect63" />
+  <text
+     class="msg"
+     x="146"
+     y="974"
+     text-anchor="middle"
+     id="text64">HostView</text>
+</svg>

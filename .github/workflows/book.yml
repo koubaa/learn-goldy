@@ -1,0 +1,32 @@
+name: book
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: learn-goldy
+      - uses: actions/checkout@v4
+        with:
+          repository: koubaa/goldy
+          ref: llama3-support
+          path: goldy
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install mdBook
+        uses: peaceiris/actions-mdbook@v2
+        with:
+          mdbook-version: "0.4.40"
+      - name: Build book
+        working-directory: learn-goldy
+        run: mdbook build
+      - name: Check chapter crates
+        working-directory: learn-goldy
+        run: cargo check --manifest-path code/Cargo.toml --workspace
+        env:
+          CARGO_TERM_COLOR: always

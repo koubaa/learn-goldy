@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1270"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Scheme glyph key</title>
+  <desc id="desc">Pill is a dispatch. A bordered deck is a render pass: one graph node. Square is a buffer, triangle a texture. Green public, red private, yellow inaugural. Letter is parcel identity. The three-node box is a generic scheme; real schemes have their own graphs. Exchange is a triangle on the scheme edge. A scheduling arrow addresses the dispatch, not a parcel. A circle outside the triangle is the foreign artifact derived from that letter. VRAM is one heap: gray cell is parcel backing, coarse hatch is a free span, fine counter-hatch is allocated but unused. The tilted region is transient and the crease in the border is its frontier; a cell with no letter is resident with no current owner. Stacked titled bands are moments of the same heap.</desc>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, sans-serif; fill: #1a1a1a; }
+    .bg { fill: #f0f0f0; }
+    .muted { fill: #5c5c5c; }
+    .title { font-size: 14px; font-weight: 600; }
+    .label { font-size: 13px; }
+    .small { font-size: 11px; }
+    .id-mark { font-size: 12px; font-weight: 700; }
+    .id-lit { fill: #1a1a1a; }
+    .id-sat { fill: #f4f4f4; }
+    .node { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .cluster { fill: #e8e8e8; stroke: #3d3d3d; stroke-width: 1.75; }
+    .cluster-layer { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .cluster-seam { fill: none; stroke: #8a8a8a; stroke-width: 1; stroke-dasharray: 3 3; }
+    .parcel { fill: #e8e8e8; stroke: #3d3d3d; stroke-width: 1.5; }
+    .scheme { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .exch { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign { fill: #ffffff; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign-mark { fill: #1a1a1a; }
+    .arrow { fill: none; stroke: #3d3d3d; stroke-width: 1.5; }
+    .claim-public { fill: #3a9a5c; stroke: #1d4a2e; stroke-width: 1.75; }
+    .claim-private { fill: #c94a4a; stroke: #6b1f1f; stroke-width: 1.75; }
+    .claim-inaugural { fill: #e0b01a; stroke: #7a5c08; stroke-width: 1.75; stroke-dasharray: 4 2.5; }
+    .vram-label { font-size: 11px; fill: #5c5c5c; }
+    .vram-cell { fill: #e8e8e8; stroke: #3d3d3d; stroke-width: 1; }
+    .vram-hole { fill: url(#frag-ext); stroke: #3d3d3d; stroke-width: 1; }
+    .vram-unused { fill: url(#frag-int); }
+    .vram-outline { fill: none; stroke: #3d3d3d; stroke-width: 1; }
+    .vram-band { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .vram-seam { stroke: #3d3d3d; stroke-width: 1; }
+    .vram-mark { font-size: 12px; font-weight: 700; fill: #1a1a1a; }
+    .frag-bg { fill: #ececec; }
+    .frag-line { stroke: #a8a8a8; stroke-width: 1.25; }
+    .unused-bg { fill: #f7f7f7; }
+    .unused-line { stroke: #7a7a7a; stroke-width: 1.25; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e8e8e8; }
+      .bg { fill: #1c1c1c; }
+      .muted { fill: #a0a0a0; }
+      .node { fill: #2a2a2a; stroke: #c8c8c8; }
+      .cluster { fill: #242424; stroke: #c8c8c8; }
+      .cluster-layer { fill: #2a2a2a; stroke: #c8c8c8; }
+      .cluster-seam { stroke: #8a8a8a; }
+      .parcel { fill: #2a2a2a; stroke: #c8c8c8; }
+      .scheme { stroke: #c8c8c8; }
+      .exch { fill: #2a2a2a; stroke: #c8c8c8; }
+      .foreign { fill: #ffffff; stroke: #c8c8c8; }
+      .foreign-mark { fill: #1a1a1a; }
+      .arrow { stroke: #c8c8c8; }
+      .claim-public { fill: #4cba72; stroke: #b8f0c8; }
+      .claim-private { fill: #e06666; stroke: #ffc0c0; }
+      .claim-inaugural { fill: #e8c03a; stroke: #ffe9a0; }
+      .id-lit { fill: #1a1a1a; }
+      .id-sat { fill: #f4f4f4; }
+      .ah { fill: #c8c8c8; }
+      .vram-label { fill: #a0a0a0; }
+      .vram-cell { fill: #2a2a2a; stroke: #c8c8c8; }
+      .vram-hole { stroke: #c8c8c8; }
+      .vram-band { stroke: #c8c8c8; }
+      .vram-outline { stroke: #c8c8c8; }
+      .vram-seam { stroke: #c8c8c8; }
+      .vram-mark { fill: #e8e8e8; }
+      .frag-bg { fill: #202020; }
+      .frag-line { stroke: #6e6e6e; }
+      .unused-bg { fill: #1a1a1a; }
+      .unused-line { stroke: #8a8a8a; }
+    }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path class="ah" d="M0,0 L8,4 L0,8 z" fill="#3d3d3d"/>
+    </marker>
+    <pattern id="frag-ext" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect class="frag-bg" width="7" height="7"/>
+      <path class="frag-line" d="M0,0 V7"/>
+    </pattern>
+    <pattern id="frag-int" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect class="unused-bg" width="6" height="6"/>
+      <path class="unused-line" d="M0,0 V6"/>
+    </pattern>
+  </defs>
+  <rect class="bg" x="0" y="0" width="800" height="1270"/>
+
+  <text class="title" x="32" y="36">Scheme glyph key</text>
+
+  <text class="small muted" x="32" y="68">KIND</text>
+  <rect class="node" x="32" y="84" width="120" height="40" rx="20"/>
+  <text class="label" x="92" y="144" text-anchor="middle">dispatch</text>
+  <rect class="parcel" x="188" y="92" width="24" height="24"/>
+  <text class="label" x="200" y="144" text-anchor="middle">buffer</text>
+  <polygon class="parcel" points="292,92 276,116 308,116"/>
+  <text class="label" x="292" y="144" text-anchor="middle">texture</text>
+  <circle class="foreign" cx="384" cy="104" r="14"/>
+  <text class="id-mark foreign-mark" x="384" y="108" text-anchor="middle">A</text>
+  <text class="label" x="384" y="144" text-anchor="middle">foreign</text>
+
+  <text class="small muted" x="32" y="196">RENDER CLUSTER</text>
+  <rect class="cluster" x="32" y="212" width="220" height="108" rx="10"/>
+  <rect class="cluster-layer" x="48" y="236" width="152" height="32" rx="6"/>
+  <line class="cluster-seam" x1="56" y1="272" x2="192" y2="272"/>
+  <rect class="cluster-layer" x="60" y="276" width="152" height="32" rx="6"/>
+  <text class="small" x="136" y="257" text-anchor="middle">1 draw</text>
+  <text class="small" x="136" y="297" text-anchor="middle">2 draw</text>
+  <rect class="claim-public" x="52" y="216" width="22" height="22"/>
+  <text class="id-mark id-sat" x="63" y="232" text-anchor="middle">A</text>
+  <rect class="claim-public" x="64" y="256" width="22" height="22"/>
+  <text class="id-mark id-sat" x="75" y="272" text-anchor="middle">B</text>
+  <polygon class="claim-inaugural" points="228,256 214,280 242,280"/>
+  <text class="id-mark id-lit" x="228" y="274" text-anchor="middle">C</text>
+  <text class="label" x="280" y="240">bordered deck = one graph node</text>
+  <text class="label" x="280" y="260">arrows hit the hull, not a layer</text>
+  <text class="label" x="280" y="280">glyphs on a layer are that draw</text>
+  <text class="label" x="280" y="300">C on the rail is the attachment</text>
+  <text class="small muted" x="280" y="320">dashed seam: possible finer grain; not a Goldy gate</text>
+
+  <text class="small muted" x="32" y="356">CLAIM</text>
+  <rect class="claim-public" x="32" y="372" width="24" height="24"/>
+  <text class="label" x="66" y="389">public / read</text>
+  <rect class="claim-private" x="248" y="372" width="24" height="24"/>
+  <text class="label" x="282" y="389">private / read-write</text>
+  <rect class="claim-inaugural" x="500" y="372" width="24" height="24"/>
+  <text class="label" x="534" y="389">private-inaugural</text>
+  <text class="small muted" x="500" y="412">Exclusive write with no dependence on prior</text>
+  <text class="small muted" x="500" y="428">contents; the data flow begins at this dispatch.</text>
+
+  <text class="small muted" x="32" y="468">IDENTITY</text>
+  <rect class="claim-inaugural" x="32" y="484" width="24" height="24"/>
+  <text class="id-mark id-lit" x="44" y="501" text-anchor="middle">A</text>
+  <rect class="claim-public" x="64" y="484" width="24" height="24"/>
+  <text class="id-mark id-sat" x="76" y="501" text-anchor="middle">A</text>
+  <text class="label" x="100" y="501">same letter = same parcel; color is the claim</text>
+
+  <text class="small muted" x="32" y="544">EXCHANGE</text>
+  <line class="arrow" x1="76" y1="636" x2="76" y2="648" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="296" y1="660" x2="348" y2="660" marker-end="url(#arrowhead)"/>
+  <rect class="scheme" x="32" y="620" width="120" height="80"/>
+  <polygon class="exch" points="56,608 96,608 76,652"/>
+  <circle class="foreign" cx="76" cy="580" r="14"/>
+  <text class="id-mark foreign-mark" x="76" y="584" text-anchor="middle">A</text>
+  <rect class="node" x="48" y="652" width="88" height="32" rx="16"/>
+  <text class="small" x="92" y="672" text-anchor="middle">dispatch</text>
+  <text class="label" x="92" y="724" text-anchor="middle">ingress</text>
+
+  <rect class="scheme" x="200" y="620" width="160" height="80"/>
+  <rect class="node" x="216" y="644" width="80" height="32" rx="16"/>
+  <text class="small" x="256" y="664" text-anchor="middle">dispatch</text>
+  <polygon class="exch" points="348,636 348,684 396,660"/>
+  <circle class="foreign" cx="424" cy="660" r="14"/>
+  <text class="id-mark foreign-mark" x="424" y="664" text-anchor="middle">A</text>
+  <text class="label" x="280" y="724" text-anchor="middle">egress</text>
+
+  <text class="label" x="32" y="760">Triangle on the scheme edge: into the box is ingress, out is egress.</text>
+  <text class="label" x="32" y="780">Scheduling arrows address the dispatch hull, never a parcel glyph.</text>
+  <text class="label" x="32" y="800">Circle outside the triangle is derived from that letter; it is not a parcel.</text>
+
+  <text class="small muted" x="32" y="836">SCHEME</text>
+  <line class="arrow" x1="44" y1="883" x2="104" y2="883" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="80" y1="928" x2="132" y2="894" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="104" y1="938" x2="148" y2="938" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="160" y1="883" x2="224" y2="883" marker-end="url(#arrowhead)"/>
+  <rect class="scheme" x="32" y="856" width="200" height="112"/>
+  <polygon class="exch" points="24,873 24,893 44,883"/>
+  <polygon class="exch" points="224,873 224,893 244,883"/>
+  <rect class="node" x="104" y="872" width="56" height="22" rx="11"/>
+  <rect class="node" x="52" y="928" width="52" height="20" rx="10"/>
+  <rect class="node" x="148" y="928" width="52" height="20" rx="10"/>
+  <rect class="claim-inaugural" x="122" y="864" width="14" height="14"/>
+  <rect class="claim-private" x="64" y="920" width="14" height="14"/>
+  <rect class="claim-public" x="160" y="920" width="14" height="14"/>
+  <text class="label" x="256" y="892">scheme</text>
+  <text class="small muted" x="256" y="912">Generic graph stand-in.</text>
+  <text class="small muted" x="256" y="928">Each real scheme has its own</text>
+  <text class="small muted" x="256" y="944">nodes, parcels, and exchanges.</text>
+
+  <text class="small muted" x="32" y="996">WAREHOUSE</text>
+  <rect class="vram-cell" x="32" y="1016" width="44" height="28"/>
+  <rect class="vram-hole" x="76" y="1016" width="16" height="28"/>
+  <rect class="vram-cell" x="92" y="1016" width="98" height="28"/>
+  <rect class="vram-unused" x="180" y="1016" width="10" height="28"/>
+  <rect class="vram-outline" x="92" y="1016" width="98" height="28"/>
+  <rect class="vram-cell" x="190" y="1016" width="64" height="28"/>
+  <rect class="vram-hole" x="254" y="1016" width="98" height="28"/>
+  <rect class="vram-cell" x="32" y="1044" width="108" height="28"/>
+  <rect class="vram-hole" x="140" y="1044" width="18" height="28"/>
+  <rect class="vram-cell" x="158" y="1044" width="82" height="28"/>
+  <rect class="vram-unused" x="230" y="1044" width="10" height="28"/>
+  <rect class="vram-outline" x="158" y="1044" width="82" height="28"/>
+  <!-- second row here is address wrap, not a second heap -->
+
+  <rect class="vram-hole" x="240" y="1044" width="112" height="28"/>
+  <line class="vram-seam" x1="32" y1="1044" x2="352" y2="1044"/>
+  <rect class="vram-band" x="32" y="1016" width="320" height="56"/>
+  <text class="vram-mark" x="54" y="1035" text-anchor="middle">A</text>
+  <text class="vram-mark" x="136" y="1035" text-anchor="middle">B</text>
+  <text class="vram-mark" x="222" y="1035" text-anchor="middle">C</text>
+  <text class="vram-mark" x="86" y="1063" text-anchor="middle">D</text>
+  <text class="vram-mark" x="194" y="1063" text-anchor="middle">E</text>
+
+  <text class="label" x="372" y="1032">gray cell = parcel backing; letter is identity</text>
+  <text class="label" x="372" y="1052">coarse hatch = free span (external)</text>
+  <text class="label" x="372" y="1072">fine hatch inside a cell = allocated but unused</text>
+  <text class="vram-label" x="32" y="1096">Outline is one heap. Cell width is ordinal, not to scale.</text>
+  <text class="vram-label" x="32" y="1114">Color stays on claims, never on cells. A cell with no hatched tail is full.</text>
+  <text class="vram-label" x="32" y="1132">Stacked titled bands are moments of the same heap, sharing one x-scale —</text>
+  <text class="vram-label" x="32" y="1150">not extra heaps, not address wrap. Address wrap still uses a seam.</text>
+  <text class="vram-label" x="32" y="1168">A circle outside an exchange is foreign; it does not occupy a cell.</text>
+
+  <polygon class="vram-hole" points="32,1206 230,1206 234,1234 32,1234"/>
+  <rect class="vram-cell" x="32" y="1206" width="44" height="28"/>
+  <rect class="vram-cell" x="76" y="1206" width="70" height="28"/>
+  <rect class="vram-unused" x="136" y="1206" width="10" height="28"/>
+  <rect class="vram-outline" x="76" y="1206" width="70" height="28"/>
+  <path class="vram-band" d="M230,1206 H32 V1234 H234"/>
+  <text class="vram-mark" x="54" y="1225" text-anchor="middle">A</text>
+  <text class="vram-mark" x="103" y="1225" text-anchor="middle">B</text>
+  <g transform="rotate(-5 232 1220)">
+    <rect class="vram-hole" x="232" y="1206" width="88" height="28"/>
+    <rect class="vram-cell" x="232" y="1206" width="30" height="28"/>
+    <rect class="vram-cell" x="264" y="1206" width="28" height="28"/>
+    <rect class="vram-cell" x="292" y="1206" width="28" height="28"/>
+    <rect class="vram-band" x="232" y="1206" width="88" height="28"/>
+    <text class="vram-mark" x="278" y="1225" text-anchor="middle">C</text>
+    <text class="vram-mark" x="306" y="1225" text-anchor="middle">D</text>
+  </g>
+  <text class="label" x="372" y="1216">tilted region = transient; the crease is its frontier</text>
+  <text class="label" x="372" y="1236">cell with no letter = resident, no current owner</text>
+</svg>

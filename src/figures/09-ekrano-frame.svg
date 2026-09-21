@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 680"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Ekrano frame recording and derived scheme</title>
+  <desc id="desc">One derived scheme for an Ekrano frame. Dashed lassos mark the coarse pass and the fine pass; path_tiling hands segments to fine. Fine egresses K. Three VRAM snapshots under the scheme: stills during pathtag_scan and fine, then a frame-length blur. Retained runs flat; transient tilts and the crease is its frontier.</desc>
+  <style>
+    .bg { fill: #f0f0f0; }
+    .rec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 11px; fill: #1a1a1a; }
+    .nl { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 9px; fill: #1a1a1a; }
+    .leg { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; fill: #1a1a1a; }
+    .id-mark { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 700; }
+    .id-lit { fill: #1a1a1a; }
+    .id-sat { fill: #f4f4f4; }
+    .split { stroke: #b0b0b0; stroke-width: 1; }
+    .scheme { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .exch { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign { fill: #ffffff; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign-mark { fill: #1a1a1a; }
+    .pass { fill: none; stroke: #8a8a8a; stroke-width: 1.25; stroke-dasharray: 6 4; }
+    .pass-label { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; fill: #5c5c5c; }
+    .node { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .claim-public { fill: #3a9a5c; stroke: #1d4a2e; stroke-width: 1.5; }
+    .claim-private { fill: #c94a4a; stroke: #6b1f1f; stroke-width: 1.5; }
+    .claim-inaugural { fill: #e0b01a; stroke: #7a5c08; stroke-width: 1.5; stroke-dasharray: 3 2; }
+    .vram-label { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 10px; fill: #5c5c5c; }
+    .vram-cell { fill: #e8e8e8; stroke: #3d3d3d; stroke-width: 1; }
+    .vram-hole { fill: url(#frag-ext); }
+    .vram-unused { fill: url(#frag-int); }
+    .vram-outline { fill: none; stroke: #3d3d3d; stroke-width: 1; }
+    .vram-band { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .vram-ghost { fill: none; stroke: #b0b0b0; stroke-width: 1.5; }
+    .vram-mark { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 700; fill: #1a1a1a; }
+    .frag-bg { fill: #ececec; }
+    .frag-line { stroke: #a8a8a8; stroke-width: 1.25; }
+    .unused-bg { fill: #f7f7f7; }
+    .unused-line { stroke: #7a7a7a; stroke-width: 1.25; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1c1c1c; }
+      .rec, .nl, .leg { fill: #e8e8e8; }
+      .split { stroke: #666; }
+      .scheme { stroke: #c8c8c8; }
+      .exch { fill: #2a2a2a; stroke: #c8c8c8; }
+      .foreign { fill: #ffffff; stroke: #c8c8c8; }
+      .foreign-mark { fill: #1a1a1a; }
+      .pass { stroke: #8a8a8a; }
+      .pass-label { fill: #a0a0a0; }
+      .node { fill: #2a2a2a; stroke: #c8c8c8; }
+      .arrow { stroke: #c8c8c8; }
+      .claim-public { fill: #4cba72; stroke: #b8f0c8; }
+      .claim-private { fill: #e06666; stroke: #ffc0c0; }
+      .claim-inaugural { fill: #e8c03a; stroke: #ffe9a0; }
+      .id-lit { fill: #1a1a1a; }
+      .id-sat { fill: #f4f4f4; }
+      .ah { fill: #c8c8c8; }
+      .vram-label { fill: #a0a0a0; }
+      .vram-cell { fill: #2a2a2a; stroke: #c8c8c8; }
+      .vram-outline { stroke: #c8c8c8; }
+      .vram-band { stroke: #c8c8c8; }
+      .vram-ghost { stroke: #5a5a5a; }
+      .vram-mark { fill: #e8e8e8; }
+      .frag-bg { fill: #202020; }
+      .frag-line { stroke: #6e6e6e; }
+      .unused-bg { fill: #1a1a1a; }
+      .unused-line { stroke: #8a8a8a; }
+    }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path class="ah" d="M0,0 L8,4 L0,8 z" fill="#3d3d3d"/>
+    </marker>
+    <pattern id="frag-ext" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect class="frag-bg" width="7" height="7"/>
+      <path class="frag-line" d="M0,0 V7"/>
+    </pattern>
+    <pattern id="frag-int" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect class="unused-bg" width="6" height="6"/>
+      <path class="unused-line" d="M0,0 V6"/>
+    </pattern>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1280" height="680"/>
+
+  <text class="rec" x="20" y="36">Dispatch &quot;pathtag_reduce&quot;:</text>
+  <text class="rec" x="36" y="52">read A</text>
+  <text class="rec" x="36" y="68">read B</text>
+  <text class="rec" x="36" y="84">write C</text>
+  <text class="rec" x="20" y="108">Dispatch &quot;bbox_clear&quot;:</text>
+  <text class="rec" x="36" y="124">read A</text>
+  <text class="rec" x="36" y="140">write E</text>
+  <text class="rec" x="20" y="164">Dispatch &quot;pathtag_scan&quot;:</text>
+  <text class="rec" x="36" y="180">read C</text>
+  <text class="rec" x="36" y="196">write D</text>
+  <text class="rec" x="20" y="220">Dispatch &quot;flatten&quot;:</text>
+  <text class="rec" x="36" y="236">read D</text>
+  <text class="rec" x="36" y="252">read-write E</text>
+  <text class="rec" x="36" y="268">write F</text>
+  <text class="rec" x="20" y="292">Dispatch &quot;draw_reduce&quot;:</text>
+  <text class="rec" x="36" y="308">read A</text>
+  <text class="rec" x="36" y="324">read B</text>
+  <text class="rec" x="36" y="340">write G</text>
+  <text class="rec" x="20" y="364">Dispatch &quot;binning&quot;:</text>
+  <text class="rec" x="36" y="380">read G</text>
+  <text class="rec" x="36" y="396">write H</text>
+  <text class="rec" x="20" y="420">Dispatch &quot;coarse&quot;:</text>
+  <text class="rec" x="36" y="436">read H</text>
+  <text class="rec" x="36" y="452">write I</text>
+  <text class="rec" x="20" y="476">Dispatch &quot;path_tiling&quot;:</text>
+  <text class="rec" x="36" y="492">read F</text>
+  <text class="rec" x="36" y="508">read I</text>
+  <text class="rec" x="36" y="524">write J</text>
+  <text class="rec" x="20" y="548">Dispatch &quot;fine&quot;:</text>
+  <text class="rec" x="36" y="564">read J</text>
+  <text class="rec" x="36" y="580">write K</text>
+  <text class="rec" x="20" y="596">SurfaceExchange:</text>
+  <text class="rec" x="36" y="612">withdraw K</text>
+
+  <line class="split" x1="300" y1="20" x2="300" y2="668"/>
+
+  <text class="leg" x="308" y="36">A  config</text>
+  <text class="leg" x="438" y="36">B  scene</text>
+  <text class="leg" x="568" y="36">C  reduced</text>
+  <text class="leg" x="698" y="36">D  tagmonoid</text>
+  <text class="leg" x="828" y="36">E  path_bbox</text>
+  <text class="leg" x="958" y="36">F  lines</text>
+  <text class="leg" x="308" y="56">G  draw_reduced</text>
+  <text class="leg" x="438" y="56">H  bin_header</text>
+  <text class="leg" x="568" y="56">I  ptcl</text>
+  <text class="leg" x="698" y="56">J  segments</text>
+  <text class="leg" x="828" y="56">K  output</text>
+
+  <g transform="translate(0,52)">
+  <line class="arrow" x1="454" y1="100" x2="478" y2="100" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="586" y1="100" x2="610" y2="100" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="718" y1="100" x2="742" y2="100" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="850" y1="100" x2="900" y2="100" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="1008" y1="100" x2="1076" y2="100" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="586" y1="244" x2="610" y2="244" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="718" y1="244" x2="742" y2="244" marker-end="url(#arrowhead)"/>
+  <path class="arrow" d="M440,220 L664,128" marker-end="url(#arrowhead)"/>
+  <path class="arrow" d="M796,220 L796,128" marker-end="url(#arrowhead)"/>
+
+  <rect class="scheme" x="308" y="16" width="780" height="272"/>
+  <polygon class="exch" points="1076,76 1076,124 1124,100"/>
+  <circle class="foreign" cx="1156" cy="100" r="16"/>
+  <text class="id-mark foreign-mark" x="1156" y="105" text-anchor="middle">K</text>
+
+  <rect class="pass" x="316" y="28" width="548" height="256" rx="14"/>
+  <text class="pass-label" x="332" y="46">coarse pass</text>
+  <rect class="pass" x="884" y="28" width="140" height="112" rx="14"/>
+  <text class="pass-label" x="900" y="46">fine pass</text>
+
+  <rect class="node" x="332" y="76" width="122" height="48" rx="24"/>
+  <text class="nl" x="393" y="106" text-anchor="middle">pathtag_reduce</text>
+  <rect class="claim-public" x="340" y="58" width="22" height="22"/>
+  <text class="id-mark id-sat" x="351" y="74" text-anchor="middle">A</text>
+  <rect class="claim-public" x="366" y="58" width="22" height="22"/>
+  <text class="id-mark id-sat" x="377" y="74" text-anchor="middle">B</text>
+  <rect class="claim-inaugural" x="392" y="58" width="22" height="22"/>
+  <text class="id-mark id-lit" x="403" y="74" text-anchor="middle">C</text>
+
+  <rect class="node" x="478" y="76" width="108" height="48" rx="24"/>
+  <text class="nl" x="532" y="106" text-anchor="middle">pathtag_scan</text>
+  <rect class="claim-public" x="494" y="58" width="22" height="22"/>
+  <text class="id-mark id-sat" x="505" y="74" text-anchor="middle">C</text>
+  <rect class="claim-inaugural" x="520" y="58" width="22" height="22"/>
+  <text class="id-mark id-lit" x="531" y="74" text-anchor="middle">D</text>
+
+  <rect class="node" x="610" y="76" width="108" height="48" rx="24"/>
+  <text class="nl" x="664" y="106" text-anchor="middle">flatten</text>
+  <rect class="claim-public" x="618" y="58" width="22" height="22"/>
+  <text class="id-mark id-sat" x="629" y="74" text-anchor="middle">D</text>
+  <rect class="claim-private" x="644" y="58" width="22" height="22"/>
+  <text class="id-mark id-sat" x="655" y="74" text-anchor="middle">E</text>
+  <rect class="claim-inaugural" x="670" y="58" width="22" height="22"/>
+  <text class="id-mark id-lit" x="681" y="74" text-anchor="middle">F</text>
+
+  <rect class="node" x="742" y="76" width="108" height="48" rx="24"/>
+  <text class="nl" x="796" y="106" text-anchor="middle">path_tiling</text>
+  <rect class="claim-public" x="750" y="58" width="22" height="22"/>
+  <text class="id-mark id-sat" x="761" y="74" text-anchor="middle">F</text>
+  <rect class="claim-public" x="776" y="58" width="22" height="22"/>
+  <text class="id-mark id-sat" x="787" y="74" text-anchor="middle">I</text>
+  <rect class="claim-inaugural" x="802" y="58" width="22" height="22"/>
+  <text class="id-mark id-lit" x="813" y="74" text-anchor="middle">J</text>
+
+  <rect class="node" x="900" y="76" width="108" height="48" rx="24"/>
+  <text class="nl" x="954" y="106" text-anchor="middle">fine</text>
+  <rect class="claim-public" x="924" y="58" width="22" height="22"/>
+  <text class="id-mark id-sat" x="935" y="74" text-anchor="middle">J</text>
+  <polygon class="claim-inaugural" points="976,58 964,80 988,80"/>
+  <text class="id-mark id-lit" x="976" y="75" text-anchor="middle">K</text>
+
+  <rect class="node" x="332" y="220" width="108" height="48" rx="24"/>
+  <text class="nl" x="386" y="250" text-anchor="middle">bbox_clear</text>
+  <rect class="claim-public" x="348" y="202" width="22" height="22"/>
+  <text class="id-mark id-sat" x="359" y="218" text-anchor="middle">A</text>
+  <rect class="claim-inaugural" x="374" y="202" width="22" height="22"/>
+  <text class="id-mark id-lit" x="385" y="218" text-anchor="middle">E</text>
+
+  <rect class="node" x="478" y="220" width="108" height="48" rx="24"/>
+  <text class="nl" x="532" y="250" text-anchor="middle">draw_reduce</text>
+  <rect class="claim-public" x="494" y="202" width="22" height="22"/>
+  <text class="id-mark id-sat" x="505" y="218" text-anchor="middle">A</text>
+  <rect class="claim-public" x="520" y="202" width="22" height="22"/>
+  <text class="id-mark id-sat" x="531" y="218" text-anchor="middle">B</text>
+  <rect class="claim-inaugural" x="546" y="202" width="22" height="22"/>
+  <text class="id-mark id-lit" x="557" y="218" text-anchor="middle">G</text>
+
+  <rect class="node" x="610" y="220" width="108" height="48" rx="24"/>
+  <text class="nl" x="664" y="250" text-anchor="middle">binning</text>
+  <rect class="claim-public" x="626" y="202" width="22" height="22"/>
+  <text class="id-mark id-sat" x="637" y="218" text-anchor="middle">G</text>
+  <rect class="claim-inaugural" x="652" y="202" width="22" height="22"/>
+  <text class="id-mark id-lit" x="663" y="218" text-anchor="middle">H</text>
+
+  <rect class="node" x="742" y="220" width="108" height="48" rx="24"/>
+  <text class="nl" x="796" y="250" text-anchor="middle">coarse</text>
+  <rect class="claim-public" x="758" y="202" width="22" height="22"/>
+  <text class="id-mark id-sat" x="769" y="218" text-anchor="middle">H</text>
+  <rect class="claim-inaugural" x="784" y="202" width="22" height="22"/>
+  <text class="id-mark id-lit" x="795" y="218" text-anchor="middle">I</text>
+  </g>
+
+  <!-- VRAM: three representative snapshots of the same heap -->
+  <text class="vram-label" x="308" y="356">during pathtag_scan</text>
+  <polygon class="vram-hole" points="308,364 858,364 862,392 308,392"/>
+  <rect class="vram-cell" x="308" y="364" width="18" height="28"/>
+  <rect class="vram-cell" x="326" y="364" width="72" height="28"/>
+  <rect class="vram-cell" x="398" y="364" width="64" height="28"/>
+  <rect class="vram-cell" x="470" y="364" width="76" height="28"/>
+  <rect class="vram-cell" x="546" y="364" width="68" height="28"/>
+  <rect class="vram-cell" x="614" y="364" width="74" height="28"/>
+  <rect class="vram-unused" x="392" y="364" width="6" height="28"/>
+  <rect class="vram-unused" x="398" y="364" width="64" height="28"/>
+  <rect class="vram-unused" x="470" y="364" width="76" height="28"/>
+  <rect class="vram-unused" x="546" y="364" width="68" height="28"/>
+  <rect class="vram-outline" x="326" y="364" width="72" height="28"/>
+  <rect class="vram-outline" x="398" y="364" width="64" height="28"/>
+  <rect class="vram-outline" x="470" y="364" width="76" height="28"/>
+  <rect class="vram-outline" x="546" y="364" width="68" height="28"/>
+  <path class="vram-band" d="M858,364 H308 V392 H862"/>
+  <text class="vram-mark" x="317" y="383" text-anchor="middle">A</text>
+  <text class="vram-mark" x="359" y="383" text-anchor="middle">B</text>
+  <text class="vram-mark" x="430" y="383" text-anchor="middle">F</text>
+  <text class="vram-mark" x="508" y="383" text-anchor="middle">I</text>
+  <text class="vram-mark" x="580" y="383" text-anchor="middle">J</text>
+  <text class="vram-mark" x="651" y="383" text-anchor="middle">K</text>
+  <g transform="rotate(-5 860 378)">
+    <rect class="vram-hole" x="860" y="364" width="228" height="28"/>
+    <rect class="vram-cell" x="920" y="364" width="30" height="28"/>
+    <rect class="vram-cell" x="950" y="364" width="42" height="28"/>
+    <rect class="vram-cell" x="996" y="364" width="32" height="28"/>
+    <rect class="vram-cell" x="1028" y="364" width="26" height="28"/>
+    <rect class="vram-cell" x="1054" y="364" width="34" height="28"/>
+    <rect class="vram-band" x="860" y="364" width="228" height="28"/>
+    <text class="vram-mark" x="935" y="383" text-anchor="middle">C</text>
+    <text class="vram-mark" x="971" y="383" text-anchor="middle">D</text>
+    <text class="vram-mark" x="1012" y="383" text-anchor="middle">E</text>
+  </g>
+
+  <text class="vram-label" x="308" y="408">during fine - scratch resident, none of it owned</text>
+  <polygon class="vram-hole" points="308,416 858,416 862,444 308,444"/>
+  <rect class="vram-cell" x="308" y="416" width="18" height="28"/>
+  <rect class="vram-cell" x="326" y="416" width="72" height="28"/>
+  <rect class="vram-cell" x="398" y="416" width="64" height="28"/>
+  <rect class="vram-cell" x="470" y="416" width="76" height="28"/>
+  <rect class="vram-cell" x="546" y="416" width="68" height="28"/>
+  <rect class="vram-cell" x="614" y="416" width="74" height="28"/>
+  <rect class="vram-unused" x="392" y="416" width="6" height="28"/>
+  <rect class="vram-unused" x="448" y="416" width="14" height="28"/>
+  <rect class="vram-unused" x="540" y="416" width="6" height="28"/>
+  <rect class="vram-unused" x="600" y="416" width="14" height="28"/>
+  <rect class="vram-outline" x="326" y="416" width="72" height="28"/>
+  <rect class="vram-outline" x="398" y="416" width="64" height="28"/>
+  <rect class="vram-outline" x="470" y="416" width="76" height="28"/>
+  <rect class="vram-outline" x="546" y="416" width="68" height="28"/>
+  <path class="vram-band" d="M858,416 H308 V444 H862"/>
+  <text class="vram-mark" x="317" y="435" text-anchor="middle">A</text>
+  <text class="vram-mark" x="359" y="435" text-anchor="middle">B</text>
+  <text class="vram-mark" x="423" y="435" text-anchor="middle">F</text>
+  <text class="vram-mark" x="505" y="435" text-anchor="middle">I</text>
+  <text class="vram-mark" x="573" y="435" text-anchor="middle">J</text>
+  <text class="vram-mark" x="651" y="435" text-anchor="middle">K</text>
+  <g transform="rotate(-5 860 430)">
+    <rect class="vram-hole" x="860" y="416" width="228" height="28"/>
+    <rect class="vram-cell" x="920" y="416" width="30" height="28"/>
+    <rect class="vram-cell" x="950" y="416" width="42" height="28"/>
+    <rect class="vram-cell" x="996" y="416" width="32" height="28"/>
+    <rect class="vram-cell" x="1028" y="416" width="26" height="28"/>
+    <rect class="vram-cell" x="1054" y="416" width="34" height="28"/>
+    <rect class="vram-band" x="860" y="416" width="228" height="28"/>
+  </g>
+
+  <text class="vram-label" x="308" y="460">frame blur - every letter at once; this is what Ekrano allocates</text>
+  <polygon class="vram-hole" points="308,468 858,468 862,496 308,496"/>
+  <rect class="vram-cell" x="308" y="468" width="18" height="28"/>
+  <rect class="vram-cell" x="326" y="468" width="72" height="28"/>
+  <rect class="vram-cell" x="398" y="468" width="64" height="28"/>
+  <rect class="vram-cell" x="470" y="468" width="76" height="28"/>
+  <rect class="vram-cell" x="546" y="468" width="68" height="28"/>
+  <rect class="vram-cell" x="614" y="468" width="74" height="28"/>
+  <rect class="vram-unused" x="392" y="468" width="6" height="28"/>
+  <rect class="vram-unused" x="448" y="468" width="14" height="28"/>
+  <rect class="vram-unused" x="540" y="468" width="6" height="28"/>
+  <rect class="vram-unused" x="600" y="468" width="14" height="28"/>
+  <rect class="vram-outline" x="326" y="468" width="72" height="28"/>
+  <rect class="vram-outline" x="398" y="468" width="64" height="28"/>
+  <rect class="vram-outline" x="470" y="468" width="76" height="28"/>
+  <rect class="vram-outline" x="546" y="468" width="68" height="28"/>
+  <path class="vram-band" d="M858,468 H308 V496 H862"/>
+  <path class="vram-ghost" d="M861,471 H311 V499 H865"/>
+  <text class="vram-mark" x="317" y="487" text-anchor="middle">A</text>
+  <text class="vram-mark" x="359" y="487" text-anchor="middle">B</text>
+  <text class="vram-mark" x="423" y="487" text-anchor="middle">F</text>
+  <text class="vram-mark" x="505" y="487" text-anchor="middle">I</text>
+  <text class="vram-mark" x="573" y="487" text-anchor="middle">J</text>
+  <text class="vram-mark" x="651" y="487" text-anchor="middle">K</text>
+  <g transform="rotate(-5 860 482)">
+    <rect class="vram-hole" x="860" y="468" width="228" height="28"/>
+    <rect class="vram-cell" x="920" y="468" width="30" height="28"/>
+    <rect class="vram-cell" x="950" y="468" width="42" height="28"/>
+    <rect class="vram-cell" x="996" y="468" width="32" height="28"/>
+    <rect class="vram-cell" x="1028" y="468" width="26" height="28"/>
+    <rect class="vram-cell" x="1054" y="468" width="34" height="28"/>
+    <rect class="vram-band" x="860" y="468" width="228" height="28"/>
+    <path class="vram-ghost" d="M863,471 H1088 V499 H863"/>
+    <text class="vram-mark" x="935" y="487" text-anchor="middle">C</text>
+    <text class="vram-mark" x="971" y="487" text-anchor="middle">D</text>
+    <text class="vram-mark" x="1012" y="487" text-anchor="middle">E</text>
+    <text class="vram-mark" x="1041" y="487" text-anchor="middle">G</text>
+    <text class="vram-mark" x="1071" y="487" text-anchor="middle">H</text>
+  </g>
+</svg>

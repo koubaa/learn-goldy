@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1180 1140"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Exchange occurrence: memory deposit</title>
+  <desc id="desc">Program calls record on Runtime and receives s : Scheme plus t : DepositTransaction. Each occurrence the program writes bytes on t; MemoryExchange takes or allocates staging p0 and stores the bytes. submit s claims the occurrence internally: Runtime claims t and receives c0 : DepositClaim. Graph execution consumes c0 at the deposit copy dispatch, copying p0 into inaugural A, then parks p0 until f0 settles. f0 : Submission returns after that consume. The second occurrence reclaims p0 after f0 has settled.</desc>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, sans-serif; fill: #1a1a1a; }
+    .bg { fill: #f0f0f0; }
+    .muted { fill: #5c5c5c; font-size: 11px; }
+    .title { font-size: 14px; font-weight: 600; }
+    .lane { font-size: 12px; font-weight: 600; }
+    .msg { font-size: 11px; }
+    .zone { fill: #e4e4e4; stroke: #3d3d3d; stroke-width: 1.75; }
+    .box { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .node { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .scheme { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .exch { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .wall { stroke: #3d3d3d; stroke-width: 1.75; }
+    .life { stroke: #b0b0b0; stroke-width: 1; }
+    .arrow { fill: none; stroke: #3d3d3d; stroke-width: 1.5; }
+    .arrow-dash { fill: none; stroke: #3d3d3d; stroke-width: 1.5; stroke-dasharray: 5 3; }
+    .chip { fill: #f0f0f0; }
+    .id-mark { font-size: 10px; font-weight: 700; }
+    .id-lit { fill: #1a1a1a; }
+    .chip-zone { fill: #e4e4e4; }
+    .claim-public { fill: #3a9a5c; stroke: #1d4a2e; stroke-width: 1.5; }
+    .claim-private { fill: #c94a4a; stroke: #6b1f1f; stroke-width: 1.5; }
+    .claim-inaugural { fill: #e0b01a; stroke: #7a5c08; stroke-width: 1.5; stroke-dasharray: 4 2.5; }
+    .sep-red { fill: none; stroke: #c94a4a; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .sep-green { fill: none; stroke: #3a9a5c; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .ah { fill: #3d3d3d; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e8e8e8; }
+      .bg { fill: #1c1c1c; }
+      .muted { fill: #a0a0a0; }
+      .zone { fill: #252525; stroke: #c8c8c8; }
+      .box { fill: #2a2a2a; stroke: #c8c8c8; }
+      .node { fill: #2a2a2a; stroke: #c8c8c8; }
+      .scheme { stroke: #c8c8c8; }
+      .exch { fill: #2a2a2a; stroke: #c8c8c8; }
+      .wall { stroke: #c8c8c8; }
+      .life { stroke: #666; }
+      .arrow { stroke: #c8c8c8; }
+      .arrow-dash { stroke: #c8c8c8; }
+      .chip { fill: #1c1c1c; }
+      .id-lit { fill: #1a1a1a; }
+      .chip-zone { fill: #252525; }
+      .claim-public { fill: #4cba72; stroke: #b8f0c8; }
+      .claim-private { fill: #e06666; stroke: #ffc0c0; }
+      .claim-inaugural { fill: #e8c03a; stroke: #ffe9a0; }
+      .sep-red { stroke: #e06666; }
+      .sep-green { stroke: #4cba72; }
+      .ah { fill: #c8c8c8; }
+    }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path class="ah" d="M0,0 L8,4 L0,8 z"/>
+    </marker>
+    <g id="scheme-icon">
+      <line class="arrow" x1="12" y1="27" x2="96" y2="27" marker-end="url(#arrowhead)"/>
+      <line class="arrow" x1="48" y1="72" x2="124" y2="38" marker-end="url(#arrowhead)"/>
+      <line class="arrow" x1="72" y1="82" x2="140" y2="82" marker-end="url(#arrowhead)"/>
+      <line class="arrow" x1="152" y1="27" x2="228" y2="27" marker-end="url(#arrowhead)"/>
+      <rect class="scheme" x="0" y="0" width="240" height="112"/>
+      <polygon class="exch" points="-8,17 -8,37 12,27"/>
+      <polygon class="exch" points="228,17 228,37 248,27"/>
+      <rect class="node" x="96" y="16" width="56" height="22" rx="11"/>
+      <rect class="node" x="20" y="72" width="52" height="20" rx="10"/>
+      <rect class="node" x="140" y="72" width="52" height="20" rx="10"/>
+      <rect class="claim-inaugural" x="114" y="8" width="14" height="14"/>
+      <rect class="claim-private" x="32" y="64" width="14" height="14"/>
+      <rect class="claim-public" x="152" y="64" width="14" height="14"/>
+    </g>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1180" height="1140"/>
+
+  <rect class="zone" x="196" y="56" width="684" height="1056" rx="10"/>
+
+  <line class="life" x1="80" y1="100" x2="80" y2="1104"/>
+  <line class="life" x1="430" y1="100" x2="430" y2="1104"/>
+  <line class="wall" x1="880" y1="100" x2="880" y2="1104"/>
+  <line class="life" x1="1040" y1="100" x2="1040" y2="1104"/>
+
+  <line class="arrow" x1="80" y1="124" x2="418" y2="124" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="430" y1="145" x2="492" y2="145" marker-end="url(#arrowhead)"/>
+  <line class="arrow-dash" x1="430" y1="196" x2="92" y2="196" marker-end="url(#arrowhead)"/>
+  <line class="arrow-dash" x1="430" y1="222" x2="92" y2="222" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="80" y1="250" x2="1028" y2="250" marker-end="url(#arrowhead)"/>
+
+  <line class="arrow" x1="80" y1="310" x2="1028" y2="310" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="80" y1="366" x2="418" y2="366" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="430" y1="394" x2="1028" y2="394" marker-end="url(#arrowhead)"/>
+  <line class="arrow-dash" x1="1028" y1="420" x2="442" y2="420" marker-end="url(#arrowhead)"/>
+  <polyline class="arrow" points="1028,448 844,448 470,448 470,515 492,515" marker-end="url(#arrowhead)"/>
+  <line class="arrow-dash" x1="430" y1="616" x2="92" y2="616" marker-end="url(#arrowhead)"/>
+
+  <line class="arrow" x1="80" y1="690" x2="1028" y2="690" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="80" y1="746" x2="418" y2="746" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="430" y1="774" x2="1028" y2="774" marker-end="url(#arrowhead)"/>
+  <line class="arrow-dash" x1="1028" y1="800" x2="442" y2="800" marker-end="url(#arrowhead)"/>
+  <polyline class="arrow" points="1028,828 844,828 470,828 470,885 492,885" marker-end="url(#arrowhead)"/>
+  <line class="arrow-dash" x1="430" y1="996" x2="92" y2="996" marker-end="url(#arrowhead)"/>
+
+  <line class="sep-red" x1="24" y1="276" x2="1156" y2="276"/>
+  <line class="sep-green" x1="24" y1="648" x2="1156" y2="648"/>
+
+  <rect class="box" x="25" y="64" width="110" height="36" rx="6"/>
+  <rect class="box" x="375" y="64" width="110" height="36" rx="6"/>
+  <rect class="box" x="960" y="64" width="160" height="36" rx="6"/>
+  <polygon class="exch" points="892,121 892,169 844,145"/>
+
+  <use xlink:href="#scheme-icon" href="#scheme-icon" x="500" y="118"/>
+  <polygon class="exch" points="892,428 892,468 844,448"/>
+  <use xlink:href="#scheme-icon" href="#scheme-icon" x="500" y="488"/>
+  <polygon class="exch" points="892,808 892,848 844,828"/>
+  <use xlink:href="#scheme-icon" href="#scheme-icon" x="500" y="858"/>
+
+  <text class="title" x="24" y="28">Memory deposit</text>
+  <text class="lane" x="80" y="87" text-anchor="middle">Program</text>
+  <text class="lane" x="430" y="87" text-anchor="middle">Runtime</text>
+  <text class="muted" x="458" y="140" text-anchor="middle">s</text>
+  <text class="lane" x="1040" y="87" text-anchor="middle">MemoryExchange</text>
+
+  <rect class="chip" x="148" y="106" width="164" height="16"/>
+  <text class="msg" x="230" y="118" text-anchor="middle">record(bind deposit)</text>
+  <rect class="chip" x="168" y="178" width="72" height="16"/>
+  <text class="msg" x="204" y="190" text-anchor="middle">s : Scheme</text>
+  <rect class="chip" x="84" y="204" width="132" height="16"/>
+  <text class="msg" x="150" y="216" text-anchor="middle">t : DepositTransaction</text>
+  <rect class="chip" x="124" y="232" width="104" height="16"/>
+  <text class="msg" x="176" y="244" text-anchor="middle">bind deposit A</text>
+
+  <rect class="chip" x="96" y="292" width="92" height="16"/>
+  <text class="msg" x="142" y="304" text-anchor="middle">write t(bytes0)</text>
+  <rect class="chip-zone" x="928" y="322" width="136" height="16"/>
+  <text class="muted" x="996" y="334" text-anchor="middle">allocate p0 · write bytes</text>
+  <rect class="chip" x="116" y="348" width="56" height="16"/>
+  <text class="msg" x="144" y="360" text-anchor="middle">submit s</text>
+  <rect class="chip" x="680" y="376" width="56" height="16"/>
+  <text class="msg" x="708" y="388" text-anchor="middle">claim t</text>
+  <rect class="chip" x="448" y="398" width="100" height="16"/>
+  <text class="msg" x="498" y="410" text-anchor="middle">c0 : DepositClaim</text>
+  <rect class="chip-zone" x="760" y="430" width="76" height="16"/>
+  <text class="msg" x="798" y="442" text-anchor="middle">consume c0</text>
+  <rect class="chip-zone" x="520" y="527" width="80" height="16"/>
+  <text class="msg" x="560" y="539" text-anchor="middle">copy p0 → A</text>
+  <rect class="chip-zone" x="900" y="468" width="140" height="16"/>
+  <text class="muted" x="970" y="480" text-anchor="middle">park p0 · ready after f0</text>
+  <rect class="chip" x="100" y="598" width="92" height="16"/>
+  <text class="msg" x="146" y="610" text-anchor="middle">f0 : Submission</text>
+
+  <rect class="chip-zone" x="500" y="630" width="88" height="16"/>
+  <text class="muted" x="544" y="642" text-anchor="middle">after f0 settles</text>
+
+  <rect class="chip" x="96" y="672" width="92" height="16"/>
+  <text class="msg" x="142" y="684" text-anchor="middle">write t(bytes1)</text>
+  <rect class="chip-zone" x="928" y="702" width="136" height="16"/>
+  <text class="muted" x="996" y="714" text-anchor="middle">reclaim p0 · write bytes</text>
+  <rect class="chip" x="116" y="728" width="56" height="16"/>
+  <text class="msg" x="144" y="740" text-anchor="middle">submit s</text>
+  <rect class="chip" x="680" y="756" width="56" height="16"/>
+  <text class="msg" x="708" y="768" text-anchor="middle">claim t</text>
+  <rect class="chip" x="448" y="778" width="100" height="16"/>
+  <text class="msg" x="498" y="790" text-anchor="middle">c1 : DepositClaim</text>
+  <rect class="chip-zone" x="760" y="810" width="76" height="16"/>
+  <text class="msg" x="798" y="822" text-anchor="middle">consume c1</text>
+  <rect class="chip-zone" x="520" y="897" width="80" height="16"/>
+  <text class="msg" x="560" y="909" text-anchor="middle">copy p0 → A</text>
+  <rect class="chip-zone" x="900" y="848" width="140" height="16"/>
+  <text class="muted" x="970" y="862" text-anchor="middle">park p0 · ready after f1</text>
+  <rect class="chip" x="100" y="978" width="92" height="16"/>
+  <text class="msg" x="146" y="990" text-anchor="middle">f1 : Submission</text>
+</svg>

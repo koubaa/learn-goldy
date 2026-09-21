@@ -1,0 +1,40 @@
+[workspace]
+resolver = "2"
+members = [
+    "common",
+    "tutorial01-window",
+    "tutorial02-scheme",
+    "tutorial03-parcels",
+    "tutorial04-uniforms",
+    "tutorial05-textures",
+    "tutorial06-instancing",
+    "tutorial07-depth",
+    "tutorial08-resize",
+    "tutorial09-particles",
+    "tutorial10-life",
+    "tutorial11-compute-to-surface",
+    "tutorial12-readback",
+    "tutorial13-pipeline",
+    "tutorial14-ledger",
+    "tutorial15-warehouse",
+    "tutorial16-compute",
+    "tutorial17-ops",
+    "tutorial18-cpu",
+    "tutorial19-kernels",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+learn-goldy-common = { path = "common" }
+goldy = { path = "../../goldy", features = ["examples"] }
+anyhow = "1"
+bytemuck = { version = "1", features = ["derive"] }
+winit = "0.30"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+png = "0.18"

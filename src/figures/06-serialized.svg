@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Serialized private claims</title>
+  <desc id="desc">Two recorded ReadWrite claims on A. Recording order serializes them; the derived graph has an arrow.</desc>
+  <style>
+    .bg { fill: #f0f0f0; }
+    .rec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 13px; fill: #1a1a1a; }
+    .nl { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; fill: #1a1a1a; }
+    .id-mark { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+    .id-sat { fill: #f4f4f4; }
+    .split { stroke: #b0b0b0; stroke-width: 1; }
+    .node { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .claim-private { fill: #c94a4a; stroke: #6b1f1f; stroke-width: 1.75; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1c1c1c; }
+      .rec, .nl { fill: #e8e8e8; }
+      .split { stroke: #666; }
+      .node { fill: #2a2a2a; stroke: #c8c8c8; }
+      .arrow { stroke: #c8c8c8; }
+      .claim-private { fill: #e06666; stroke: #ffc0c0; }
+      .id-sat { fill: #f4f4f4; }
+      .ah { fill: #c8c8c8; }
+    }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path class="ah" d="M0,0 L8,4 L0,8 z" fill="#3d3d3d"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="900" height="220"/>
+
+  <text class="rec" x="24" y="64">Dispatch &quot;integrate_a&quot;:</text>
+  <text class="rec" x="40" y="84">read-write A</text>
+  <text class="rec" x="24" y="116">Dispatch &quot;integrate_b&quot;:</text>
+  <text class="rec" x="40" y="136">read-write A</text>
+
+  <line class="split" x1="340" y1="28" x2="340" y2="192"/>
+
+  <line class="arrow" x1="540" y1="110" x2="658" y2="110" marker-end="url(#arrowhead)"/>
+  <rect class="node" x="400" y="86" width="140" height="48" rx="24"/>
+  <text class="nl" x="470" y="116" text-anchor="middle">integrate_a</text>
+  <rect class="claim-private" x="456" y="66" width="28" height="28"/>
+  <text class="id-mark id-sat" x="470" y="86" text-anchor="middle">A</text>
+  <rect class="node" x="670" y="86" width="140" height="48" rx="24"/>
+  <text class="nl" x="740" y="116" text-anchor="middle">integrate_b</text>
+  <rect class="claim-private" x="726" y="66" width="28" height="28"/>
+  <text class="id-mark id-sat" x="740" y="86" text-anchor="middle">A</text>
+</svg>

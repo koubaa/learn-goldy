@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 370"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Compute scheme with a memory withdraw exchange</title>
+  <desc id="desc">Listing on the left. Scheduling arrow from fill to an egress triangle; circle A outside is the foreign readback, derived from parcel A. VRAM under the scheme holds A with padding and a free span.</desc>
+  <style>
+    .bg { fill: #f0f0f0; }
+    .rec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 13px; fill: #1a1a1a; }
+    .nl { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; fill: #1a1a1a; }
+    .id-mark { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+    .id-lit { fill: #1a1a1a; }
+    .split { stroke: #b0b0b0; stroke-width: 1; }
+    .scheme { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .exch { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign { fill: #ffffff; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign-mark { fill: #1a1a1a; }
+    .node { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .claim-inaugural { fill: #e0b01a; stroke: #7a5c08; stroke-width: 1.75; stroke-dasharray: 4 2.5; }
+    .vram-label { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 10px; fill: #5c5c5c; }
+    .vram-cell { fill: #e8e8e8; stroke: #3d3d3d; stroke-width: 1; }
+    .vram-hole { fill: url(#frag-ext); stroke: #3d3d3d; stroke-width: 1; }
+    .vram-pad { fill: url(#frag-int); stroke: #3d3d3d; stroke-width: 1; }
+    .vram-band { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .vram-mark { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 700; fill: #1a1a1a; }
+    .frag-bg { fill: #ececec; }
+    .frag-line { stroke: #a8a8a8; stroke-width: 1.25; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1c1c1c; }
+      .rec, .nl { fill: #e8e8e8; }
+      .split { stroke: #666; }
+      .scheme { stroke: #c8c8c8; }
+      .exch { fill: #2a2a2a; stroke: #c8c8c8; }
+      .foreign { fill: #ffffff; stroke: #c8c8c8; }
+      .foreign-mark { fill: #1a1a1a; }
+      .node { fill: #2a2a2a; stroke: #c8c8c8; }
+      .arrow { stroke: #c8c8c8; }
+      .claim-inaugural { fill: #e8c03a; stroke: #ffe9a0; }
+      .id-lit { fill: #1a1a1a; }
+      .ah { fill: #c8c8c8; }
+      .vram-label { fill: #a0a0a0; }
+      .vram-cell { fill: #2a2a2a; stroke: #c8c8c8; }
+      .vram-hole { stroke: #c8c8c8; }
+      .vram-pad { stroke: #c8c8c8; }
+      .vram-band { stroke: #c8c8c8; }
+      .vram-mark { fill: #e8e8e8; }
+      .frag-bg { fill: #202020; }
+      .frag-line { stroke: #6e6e6e; }
+    }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path class="ah" d="M0,0 L8,4 L0,8 z" fill="#3d3d3d"/>
+    </marker>
+    <pattern id="frag-ext" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect class="frag-bg" width="7" height="7"/>
+      <path class="frag-line" d="M0,0 V7"/>
+    </pattern>
+    <pattern id="frag-int" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect class="frag-bg" width="4" height="4"/>
+      <path class="frag-line" d="M0,0 V4"/>
+    </pattern>
+  </defs>
+  <rect class="bg" x="0" y="0" width="960" height="370"/>
+
+  <text class="rec" x="24" y="72">Dispatch &quot;fill&quot;:</text>
+  <text class="rec" x="40" y="92">write A</text>
+  <text class="rec" x="24" y="124">MemoryExchange:</text>
+  <text class="rec" x="40" y="144">withdraw A</text>
+
+  <line class="split" x1="320" y1="28" x2="320" y2="354"/>
+
+  <line class="arrow" x1="660" y1="140" x2="752" y2="140" marker-end="url(#arrowhead)"/>
+
+  <rect class="scheme" x="400" y="48" width="360" height="184"/>
+  <polygon class="exch" points="748,116 748,164 796,140"/>
+  <circle class="foreign" cx="828" cy="140" r="16"/>
+  <text class="id-mark foreign-mark" x="828" y="145" text-anchor="middle">A</text>
+
+  <rect class="node" x="480" y="116" width="180" height="48" rx="24"/>
+  <text class="nl" x="570" y="146" text-anchor="middle">fill</text>
+  <rect class="claim-inaugural" x="616" y="96" width="28" height="28"/>
+  <text class="id-mark id-lit" x="630" y="116" text-anchor="middle">A</text>
+
+  <rect class="vram-cell" x="400" y="262" width="120" height="36"/>
+  <rect class="vram-pad" x="520" y="262" width="8" height="36"/>
+  <rect class="vram-hole" x="528" y="262" width="232" height="36"/>
+  <rect class="vram-band" x="400" y="262" width="360" height="36"/>
+  <text class="vram-mark" x="460" y="285" text-anchor="middle">A</text>
+</svg>

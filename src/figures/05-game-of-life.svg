@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 580"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Game of Life orientations AB and BA</title>
+  <desc id="desc">Two retained schemes. AB reads A and writes B; BA is the swap. Each render cluster egresses C: scheduling arrow from the cluster hull to the triangle; circle C outside is the foreign present. One VRAM heap under the pair; A and B occupy equal extents.</desc>
+  <style>
+    .bg { fill: #f0f0f0; }
+    .rec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 12px; fill: #1a1a1a; }
+    .nl { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; fill: #1a1a1a; }
+    .small { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; fill: #5c5c5c; }
+    .id-mark { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+    .id-lit { fill: #1a1a1a; }
+    .id-sat { fill: #f4f4f4; }
+    .split { stroke: #b0b0b0; stroke-width: 1; }
+    .scheme { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .exch { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign { fill: #ffffff; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign-mark { fill: #1a1a1a; }
+    .node { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .cluster { fill: #e8e8e8; stroke: #3d3d3d; stroke-width: 1.75; }
+    .cluster-layer { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .claim-public { fill: #3a9a5c; stroke: #1d4a2e; stroke-width: 1.75; }
+    .claim-inaugural { fill: #e0b01a; stroke: #7a5c08; stroke-width: 1.75; stroke-dasharray: 4 2.5; }
+    .vram-label { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 10px; fill: #5c5c5c; }
+    .vram-cell { fill: #e8e8e8; stroke: #3d3d3d; stroke-width: 1; }
+    .vram-hole { fill: url(#frag-ext); stroke: #3d3d3d; stroke-width: 1; }
+    .vram-pad { fill: url(#frag-int); stroke: #3d3d3d; stroke-width: 1; }
+    .vram-band { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .vram-seam { stroke: #3d3d3d; stroke-width: 1; }
+    .vram-mark { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 700; fill: #1a1a1a; }
+    .frag-bg { fill: #ececec; }
+    .frag-line { stroke: #a8a8a8; stroke-width: 1.25; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1c1c1c; }
+      .rec, .nl { fill: #e8e8e8; }
+      .small { fill: #a0a0a0; }
+      .split { stroke: #666; }
+      .scheme { stroke: #c8c8c8; }
+      .exch { fill: #2a2a2a; stroke: #c8c8c8; }
+      .foreign { fill: #ffffff; stroke: #c8c8c8; }
+      .foreign-mark { fill: #1a1a1a; }
+      .node { fill: #2a2a2a; stroke: #c8c8c8; }
+      .cluster { fill: #242424; stroke: #c8c8c8; }
+      .cluster-layer { fill: #2a2a2a; stroke: #c8c8c8; }
+      .arrow { stroke: #c8c8c8; }
+      .claim-public { fill: #4cba72; stroke: #b8f0c8; }
+      .claim-inaugural { fill: #e8c03a; stroke: #ffe9a0; }
+      .id-lit { fill: #1a1a1a; }
+      .id-sat { fill: #f4f4f4; }
+      .ah { fill: #c8c8c8; }
+      .vram-label { fill: #a0a0a0; }
+      .vram-cell { fill: #2a2a2a; stroke: #c8c8c8; }
+      .vram-hole { stroke: #c8c8c8; }
+      .vram-pad { stroke: #c8c8c8; }
+      .vram-band { stroke: #c8c8c8; }
+      .vram-seam { stroke: #c8c8c8; }
+      .vram-mark { fill: #e8e8e8; }
+      .frag-bg { fill: #202020; }
+      .frag-line { stroke: #6e6e6e; }
+    }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path class="ah" d="M0,0 L8,4 L0,8 z" fill="#3d3d3d"/>
+    </marker>
+    <pattern id="frag-ext" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect class="frag-bg" width="7" height="7"/>
+      <path class="frag-line" d="M0,0 V7"/>
+    </pattern>
+    <pattern id="frag-int" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect class="frag-bg" width="4" height="4"/>
+      <path class="frag-line" d="M0,0 V4"/>
+    </pattern>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1080" height="580"/>
+
+  <text class="rec" x="24" y="48">Dispatch &quot;game_of_life&quot;:</text>
+  <text class="rec" x="40" y="68">read A</text>
+  <text class="rec" x="40" y="88">write B</text>
+  <text class="rec" x="24" y="116">Render pass &quot;game_of_life_render&quot;:</text>
+  <text class="rec" x="40" y="136">target C: discard</text>
+  <text class="rec" x="40" y="156">Draw 1:</text>
+  <text class="rec" x="56" y="176">read B</text>
+  <text class="rec" x="24" y="204">SurfaceExchange:</text>
+  <text class="rec" x="40" y="224">withdraw C</text>
+
+  <text class="rec" x="24" y="292">Dispatch &quot;game_of_life&quot;:</text>
+  <text class="rec" x="40" y="312">read B</text>
+  <text class="rec" x="40" y="332">write A</text>
+  <text class="rec" x="24" y="360">Render pass &quot;game_of_life_render&quot;:</text>
+  <text class="rec" x="40" y="380">target C: discard</text>
+  <text class="rec" x="40" y="400">Draw 1:</text>
+  <text class="rec" x="56" y="420">read A</text>
+  <text class="rec" x="24" y="448">SurfaceExchange:</text>
+  <text class="rec" x="40" y="468">withdraw C</text>
+
+  <line class="split" x1="360" y1="24" x2="360" y2="564"/>
+
+  <line class="arrow" x1="590" y1="156" x2="640" y2="156" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="908" y1="156" x2="956" y2="156" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="590" y1="400" x2="640" y2="400" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="908" y1="400" x2="956" y2="400" marker-end="url(#arrowhead)"/>
+
+  <rect class="scheme" x="388" y="48" width="580" height="216"/>
+  <polygon class="exch" points="956,132 956,180 1004,156"/>
+  <circle class="foreign" cx="1036" cy="156" r="16"/>
+  <text class="id-mark foreign-mark" x="1036" y="161" text-anchor="middle">C</text>
+  <rect class="scheme" x="388" y="292" width="580" height="216"/>
+  <polygon class="exch" points="956,376 956,424 1004,400"/>
+  <circle class="foreign" cx="1036" cy="400" r="16"/>
+  <text class="id-mark foreign-mark" x="1036" y="405" text-anchor="middle">C</text>
+
+  <rect class="node" x="410" y="132" width="180" height="48" rx="24"/>
+  <text class="nl" x="500" y="162" text-anchor="middle">game_of_life</text>
+  <rect class="claim-public" x="430" y="112" width="28" height="28"/>
+  <text class="id-mark id-sat" x="444" y="132" text-anchor="middle">A</text>
+  <rect class="claim-inaugural" x="474" y="112" width="28" height="28"/>
+  <text class="id-mark id-lit" x="488" y="132" text-anchor="middle">B</text>
+
+  <rect class="cluster" x="640" y="88" width="268" height="136" rx="10"/>
+  <rect class="cluster-layer" x="656" y="112" width="180" height="52" rx="8"/>
+  <text class="nl" x="746" y="144" text-anchor="middle">1 draw</text>
+  <rect class="claim-public" x="672" y="92" width="28" height="28"/>
+  <text class="id-mark id-sat" x="686" y="112" text-anchor="middle">B</text>
+  <polygon class="claim-inaugural" points="880,120 864,148 896,148"/>
+  <text class="id-mark id-lit" x="880" y="142" text-anchor="middle">C</text>
+  <text class="small" x="656" y="200">game_of_life_render</text>
+
+  <rect class="node" x="410" y="376" width="180" height="48" rx="24"/>
+  <text class="nl" x="500" y="406" text-anchor="middle">game_of_life</text>
+  <rect class="claim-public" x="430" y="356" width="28" height="28"/>
+  <text class="id-mark id-sat" x="444" y="376" text-anchor="middle">B</text>
+  <rect class="claim-inaugural" x="474" y="356" width="28" height="28"/>
+  <text class="id-mark id-lit" x="488" y="376" text-anchor="middle">A</text>
+
+  <rect class="cluster" x="640" y="332" width="268" height="136" rx="10"/>
+  <rect class="cluster-layer" x="656" y="356" width="180" height="52" rx="8"/>
+  <text class="nl" x="746" y="388" text-anchor="middle">1 draw</text>
+  <rect class="claim-public" x="672" y="336" width="28" height="28"/>
+  <text class="id-mark id-sat" x="686" y="356" text-anchor="middle">A</text>
+  <polygon class="claim-inaugural" points="880,364 864,392 896,392"/>
+  <text class="id-mark id-lit" x="880" y="386" text-anchor="middle">C</text>
+  <text class="small" x="656" y="444">game_of_life_render</text>
+
+  <rect class="vram-cell" x="388" y="524" width="140" height="36"/>
+  <rect class="vram-hole" x="528" y="524" width="12" height="36"/>
+  <rect class="vram-cell" x="540" y="524" width="140" height="36"/>
+  <rect class="vram-pad" x="680" y="524" width="8" height="36"/>
+  <rect class="vram-hole" x="688" y="524" width="20" height="36"/>
+  <rect class="vram-cell" x="708" y="524" width="180" height="36"/>
+  <rect class="vram-hole" x="888" y="524" width="80" height="36"/>
+  <rect class="vram-band" x="388" y="524" width="580" height="36"/>
+  <text class="vram-mark" x="458" y="547" text-anchor="middle">A</text>
+  <text class="vram-mark" x="610" y="547" text-anchor="middle">B</text>
+  <text class="vram-mark" x="798" y="547" text-anchor="middle">C</text>
+</svg>

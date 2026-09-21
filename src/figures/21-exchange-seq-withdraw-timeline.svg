@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 900"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Memory withdraw (timeline)</title>
+  <desc id="desc">Sequence timeline without the scheme glyph. Program records a scheme that writes A. There is no bind_withdraw. Each submit returns f0 : Submission. Host observation is f0 >> &*A then take(), returning HostView. The second occurrence repeats with f1.</desc>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, sans-serif; fill: #1a1a1a; }
+    .bg { fill: #f0f0f0; }
+    .muted { fill: #5c5c5c; font-size: 11px; }
+    .title { font-size: 14px; font-weight: 600; }
+    .lane { font-size: 12px; font-weight: 600; }
+    .msg { font-size: 11px; }
+    .zone { fill: #e4e4e4; stroke: #3d3d3d; stroke-width: 1.75; }
+    .box { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .wall { stroke: #3d3d3d; stroke-width: 1.75; }
+    .life { stroke: #b0b0b0; stroke-width: 1; }
+    .arrow { fill: none; stroke: #3d3d3d; stroke-width: 1.5; }
+    .arrow-dash { fill: none; stroke: #3d3d3d; stroke-width: 1.5; stroke-dasharray: 5 3; }
+    .chip { fill: #f0f0f0; }
+    .chip-zone { fill: #e4e4e4; }
+    .sep-red { fill: none; stroke: #c94a4a; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .sep-green { fill: none; stroke: #3a9a5c; stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .ah { fill: #3d3d3d; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e8e8e8; }
+      .bg { fill: #1c1c1c; }
+      .muted { fill: #a0a0a0; }
+      .zone { fill: #252525; stroke: #c8c8c8; }
+      .box { fill: #2a2a2a; stroke: #c8c8c8; }
+      .wall { stroke: #c8c8c8; }
+      .life { stroke: #666; }
+      .arrow { stroke: #c8c8c8; }
+      .arrow-dash { stroke: #c8c8c8; }
+      .chip { fill: #1c1c1c; }
+      .chip-zone { fill: #252525; }
+      .sep-red { stroke: #e06666; }
+      .sep-green { stroke: #4cba72; }
+      .ah { fill: #c8c8c8; }
+    }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path class="ah" d="M0,0 L8,4 L0,8 z"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1180" height="900"/>
+
+  <rect class="zone" x="196" y="56" width="684" height="816" rx="10"/>
+
+  <line class="life" x1="80" y1="100" x2="80" y2="864"/>
+  <line class="life" x1="430" y1="100" x2="430" y2="864"/>
+  <line class="wall" x1="880" y1="100" x2="880" y2="864"/>
+  <line class="life" x1="1040" y1="100" x2="1040" y2="864"/>
+
+  <line class="arrow" x1="80" y1="124" x2="418" y2="124" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="430" y1="156" x2="1028" y2="156" marker-end="url(#arrowhead)"/>
+  <line class="arrow-dash" x1="430" y1="188" x2="92" y2="188" marker-end="url(#arrowhead)"/>
+  <line class="arrow-dash" x1="430" y1="216" x2="92" y2="216" marker-end="url(#arrowhead)"/>
+
+  <line class="arrow" x1="80" y1="286" x2="418" y2="286" marker-end="url(#arrowhead)"/>
+  <line class="arrow-dash" x1="430" y1="314" x2="92" y2="314" marker-end="url(#arrowhead)"/>
+  <line class="arrow-dash" x1="430" y1="346" x2="1028" y2="346" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="430" y1="378" x2="1028" y2="378" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="80" y1="430" x2="418" y2="430" marker-end="url(#arrowhead)"/>
+  <line class="arrow-dash" x1="430" y1="458" x2="92" y2="458" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="80" y1="498" x2="1028" y2="498" marker-end="url(#arrowhead)"/>
+  <line class="arrow-dash" x1="1028" y1="526" x2="92" y2="526" marker-end="url(#arrowhead)"/>
+
+  <line class="arrow" x1="80" y1="602" x2="418" y2="602" marker-end="url(#arrowhead)"/>
+  <line class="arrow-dash" x1="430" y1="630" x2="92" y2="630" marker-end="url(#arrowhead)"/>
+  <line class="arrow-dash" x1="430" y1="662" x2="1028" y2="662" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="430" y1="694" x2="1028" y2="694" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="80" y1="746" x2="418" y2="746" marker-end="url(#arrowhead)"/>
+  <line class="arrow-dash" x1="430" y1="774" x2="92" y2="774" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="80" y1="814" x2="1028" y2="814" marker-end="url(#arrowhead)"/>
+  <line class="arrow-dash" x1="1028" y1="842" x2="92" y2="842" marker-end="url(#arrowhead)"/>
+
+  <line class="sep-red" x1="24" y1="248" x2="1156" y2="248"/>
+  <line class="sep-green" x1="24" y1="564" x2="1156" y2="564"/>
+
+  <rect class="box" x="25" y="64" width="110" height="36" rx="6"/>
+  <rect class="box" x="375" y="64" width="110" height="36" rx="6"/>
+  <rect class="box" x="960" y="64" width="160" height="36" rx="6"/>
+
+  <text class="title" x="24" y="28">Memory withdraw</text>
+  <text class="muted" x="24" y="44">timeline (no scheme glyph)</text>
+  <text class="lane" x="80" y="87" text-anchor="middle">Program</text>
+  <text class="lane" x="430" y="87" text-anchor="middle">Runtime</text>
+  <text class="lane" x="1040" y="87" text-anchor="middle">MemoryExchange</text>
+
+  <rect class="chip" x="148" y="106" width="48" height="16"/>
+  <text class="msg" x="172" y="118" text-anchor="middle">record</text>
+  <rect class="chip" x="620" y="138" width="104" height="16"/>
+  <text class="msg" x="672" y="150" text-anchor="middle">write A in-scheme</text>
+  <rect class="chip" x="168" y="170" width="72" height="16"/>
+  <text class="msg" x="204" y="182" text-anchor="middle">s : Scheme</text>
+  <rect class="chip" x="88" y="198" width="124" height="16"/>
+  <text class="msg" x="150" y="210" text-anchor="middle">(no bind_withdraw)</text>
+
+  <rect class="chip" x="116" y="268" width="56" height="16"/>
+  <text class="msg" x="144" y="280" text-anchor="middle">submit s</text>
+  <rect class="chip" x="100" y="296" width="92" height="16"/>
+  <text class="msg" x="146" y="308" text-anchor="middle">f0 : Submission</text>
+  <rect class="chip-zone" x="620" y="328" width="80" height="16"/>
+  <text class="muted" x="660" y="340" text-anchor="middle">publish claim</text>
+  <rect class="chip-zone" x="620" y="360" width="100" height="16"/>
+  <text class="msg" x="670" y="372" text-anchor="middle">read A to staging</text>
+  <rect class="chip" x="120" y="412" width="56" height="16"/>
+  <text class="msg" x="148" y="424" text-anchor="middle">f0 >> &*A</text>
+  <rect class="chip" x="92" y="440" width="104" height="16"/>
+  <text class="msg" x="144" y="452" text-anchor="middle">PendingHostRead</text>
+  <rect class="chip" x="108" y="480" width="76" height="16"/>
+  <text class="msg" x="146" y="492" text-anchor="middle">take()</text>
+  <rect class="chip" x="100" y="508" width="92" height="16"/>
+  <text class="msg" x="146" y="520" text-anchor="middle">HostView</text>
+
+  <rect class="chip" x="116" y="584" width="56" height="16"/>
+  <text class="msg" x="144" y="596" text-anchor="middle">submit s</text>
+  <rect class="chip" x="100" y="612" width="92" height="16"/>
+  <text class="msg" x="146" y="624" text-anchor="middle">f1 : Submission</text>
+  <rect class="chip-zone" x="620" y="644" width="80" height="16"/>
+  <text class="muted" x="660" y="656" text-anchor="middle">publish claim</text>
+  <rect class="chip-zone" x="620" y="676" width="100" height="16"/>
+  <text class="msg" x="670" y="688" text-anchor="middle">read A to staging</text>
+  <rect class="chip" x="120" y="728" width="56" height="16"/>
+  <text class="msg" x="148" y="740" text-anchor="middle">f1 >> &*A</text>
+  <rect class="chip" x="92" y="756" width="104" height="16"/>
+  <text class="msg" x="144" y="768" text-anchor="middle">PendingHostRead</text>
+  <rect class="chip" x="108" y="796" width="76" height="16"/>
+  <text class="msg" x="146" y="808" text-anchor="middle">take()</text>
+  <rect class="chip" x="100" y="824" width="92" height="16"/>
+  <text class="msg" x="146" y="836" text-anchor="middle">HostView</text>
+</svg>

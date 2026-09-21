@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 490"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Particles recording and bipartite derived scheme</title>
+  <desc id="desc">Same recording as the backpack particles figure. Unique parcels; claim color on the edge. Render is a bordered cluster that egresses C; the arrow still addresses the hull. VRAM under the scheme is one heap: A and B buffers, C the output, with a free span and padding.</desc>
+  <style>
+    .bg { fill: #f0f0f0; }
+    .rec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 12px; fill: #1a1a1a; }
+    .nl { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; fill: #1a1a1a; }
+    .small { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; fill: #5c5c5c; }
+    .id-mark { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: #1a1a1a; }
+    .split { stroke: #b0b0b0; stroke-width: 1; }
+    .scheme { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .exch { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign { fill: #ffffff; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign-mark { fill: #1a1a1a; }
+    .node { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .cluster { fill: #e8e8e8; stroke: #3d3d3d; stroke-width: 1.75; }
+    .cluster-layer { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .parcel { fill: #e8e8e8; stroke: #3d3d3d; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .edge-public { fill: none; stroke: #3a9a5c; stroke-width: 2; }
+    .edge-private { fill: none; stroke: #c94a4a; stroke-width: 2; }
+    .edge-inaugural { fill: none; stroke: #c9a016; stroke-width: 2; stroke-dasharray: 6 3; }
+    .vram-label { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 10px; fill: #5c5c5c; }
+    .vram-cell { fill: #e8e8e8; stroke: #3d3d3d; stroke-width: 1; }
+    .vram-hole { fill: url(#frag-ext); stroke: #3d3d3d; stroke-width: 1; }
+    .vram-pad { fill: url(#frag-int); stroke: #3d3d3d; stroke-width: 1; }
+    .vram-band { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .vram-mark { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; font-weight: 700; fill: #1a1a1a; }
+    .frag-bg { fill: #ececec; }
+    .frag-line { stroke: #a8a8a8; stroke-width: 1.25; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1c1c1c; }
+      .rec, .nl { fill: #e8e8e8; }
+      .small { fill: #a0a0a0; }
+      .split { stroke: #666; }
+      .scheme { stroke: #c8c8c8; }
+      .exch { fill: #2a2a2a; stroke: #c8c8c8; }
+      .foreign { fill: #ffffff; stroke: #c8c8c8; }
+      .foreign-mark { fill: #1a1a1a; }
+      .node { fill: #2a2a2a; stroke: #c8c8c8; }
+      .cluster { fill: #242424; stroke: #c8c8c8; }
+      .cluster-layer { fill: #2a2a2a; stroke: #c8c8c8; }
+      .parcel { fill: #2a2a2a; stroke: #c8c8c8; }
+      .arrow { stroke: #c8c8c8; }
+      .edge-public { stroke: #4cba72; }
+      .edge-private { stroke: #e06666; }
+      .edge-inaugural { stroke: #e8c03a; }
+      .id-mark { fill: #e8e8e8; }
+      .foreign-mark { fill: #1a1a1a; }
+      .ah { fill: #c8c8c8; }
+      .vram-label { fill: #a0a0a0; }
+      .vram-cell { fill: #2a2a2a; stroke: #c8c8c8; }
+      .vram-hole { stroke: #c8c8c8; }
+      .vram-pad { stroke: #c8c8c8; }
+      .vram-band { stroke: #c8c8c8; }
+      .vram-mark { fill: #e8e8e8; }
+      .frag-bg { fill: #202020; }
+      .frag-line { stroke: #6e6e6e; }
+    }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path class="ah" d="M0,0 L8,4 L0,8 z" fill="#3d3d3d"/>
+    </marker>
+    <pattern id="frag-ext" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect class="frag-bg" width="7" height="7"/>
+      <path class="frag-line" d="M0,0 V7"/>
+    </pattern>
+    <pattern id="frag-int" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect class="frag-bg" width="4" height="4"/>
+      <path class="frag-line" d="M0,0 V4"/>
+    </pattern>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1160" height="490"/>
+
+  <text class="rec" x="24" y="44">Dispatch &quot;update_particles&quot;:</text>
+  <text class="rec" x="40" y="64">read A</text>
+  <text class="rec" x="40" y="84">read-write B</text>
+  <text class="rec" x="24" y="116">Render pass &quot;particles&quot;:</text>
+  <text class="rec" x="40" y="136">target C: clear</text>
+  <text class="rec" x="40" y="156">Draw 1:</text>
+  <text class="rec" x="56" y="176">read A</text>
+  <text class="rec" x="56" y="196">read B</text>
+  <text class="rec" x="24" y="224">SurfaceExchange:</text>
+  <text class="rec" x="40" y="244">withdraw C</text>
+
+  <line class="split" x1="360" y1="24" x2="360" y2="474"/>
+
+  <line class="edge-private" x1="470" y1="268" x2="560" y2="148"/>
+  <line class="edge-public" x1="490" y1="268" x2="680" y2="148"/>
+  <line class="edge-inaugural" x1="820" y1="148" x2="820" y2="248"/>
+  <line class="edge-public" x1="800" y1="148" x2="796" y2="248"/>
+  <line class="edge-public" x1="840" y1="148" x2="840" y2="248"/>
+  <line class="arrow" x1="570" y1="300" x2="700" y2="300" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="920" y1="308" x2="988" y2="308" marker-end="url(#arrowhead)"/>
+
+  <rect class="scheme" x="380" y="72" width="632" height="300"/>
+  <polygon class="exch" points="1000,284 1000,332 1048,308"/>
+  <circle class="foreign" cx="1080" cy="308" r="16"/>
+  <text class="id-mark foreign-mark" x="1080" y="313" text-anchor="middle">C</text>
+
+  <rect class="parcel" x="536" y="100" width="48" height="48"/>
+  <text class="id-mark" x="560" y="130" text-anchor="middle">B</text>
+  <rect class="parcel" x="656" y="100" width="48" height="48"/>
+  <text class="id-mark" x="680" y="130" text-anchor="middle">A</text>
+  <polygon class="parcel" points="820,100 796,148 844,148"/>
+  <text class="id-mark" x="820" y="136" text-anchor="middle">C</text>
+
+  <rect class="node" x="400" y="268" width="170" height="48" rx="24"/>
+  <text class="nl" x="485" y="298" text-anchor="middle">update_particles</text>
+
+  <rect class="cluster" x="700" y="248" width="220" height="120" rx="10"/>
+  <rect class="cluster-layer" x="716" y="264" width="160" height="52" rx="8"/>
+  <text class="nl" x="796" y="296" text-anchor="middle">1 draw</text>
+  <text class="small" x="716" y="348">particles</text>
+
+  <rect class="vram-cell" x="380" y="406" width="52" height="36"/>
+  <rect class="vram-hole" x="432" y="406" width="14" height="36"/>
+  <rect class="vram-cell" x="446" y="406" width="190" height="36"/>
+  <rect class="vram-pad" x="636" y="406" width="8" height="36"/>
+  <rect class="vram-hole" x="644" y="406" width="18" height="36"/>
+  <rect class="vram-cell" x="662" y="406" width="210" height="36"/>
+  <rect class="vram-hole" x="872" y="406" width="140" height="36"/>
+  <rect class="vram-band" x="380" y="406" width="632" height="36"/>
+  <text class="vram-mark" x="406" y="429" text-anchor="middle">A</text>
+  <text class="vram-mark" x="541" y="429" text-anchor="middle">B</text>
+  <text class="vram-mark" x="767" y="429" text-anchor="middle">C</text>
+</svg>

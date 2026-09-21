@@ -1,0 +1,23 @@
+[book]
+title = "Learn Goldy"
+authors = ["Mohamed Koubaa"]
+description = "A hands-on tutorial for Goldy, the Fondaco Machine GPU runtime"
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+
+[output.html]
+default-theme = "navy"
+preferred-dark-theme = "navy"
+git-repository-url = "https://github.com/koubaa/learn-goldy"
+edit-url-template = "https://github.com/koubaa/learn-goldy/edit/main/{path}"
+
+[output.html.fold]
+enable = true
+level = 1
+
+[output.html.playground]
+editable = false
+copyable = true

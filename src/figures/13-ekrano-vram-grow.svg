@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 750"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Ekrano VRAM - stills and blurs</title>
+  <desc id="desc">Seven snapshots of one Ekrano heap. Retained parcels run flat from the left; the tilted region is transient-pool memory and the crease in the border is its frontier. The first four are instantaneous stills during single dispatches: the cells never move, only the letters do, because Ekrano preallocates every scratch buffer. The last three are blurred long exposures over a whole frame, carrying every letter at once. Ekrano allocates the blur.</desc>
+  <style>
+    text { font-family: ui-sans-serif, system-ui, sans-serif; fill: #1a1a1a; }
+    .bg { fill: #f0f0f0; }
+    .title { font-size: 14px; font-weight: 600; }
+    .vram-label { font-size: 11px; fill: #5c5c5c; }
+    .vram-note { font-size: 11px; fill: #5c5c5c; }
+    .vram-cell { fill: #e8e8e8; stroke: #3d3d3d; stroke-width: 1; }
+    .vram-hole { fill: url(#frag-ext); }
+    .vram-unused { fill: url(#frag-int); }
+    .vram-outline { fill: none; stroke: #3d3d3d; stroke-width: 1; }
+    .vram-band { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .vram-ghost { fill: none; stroke: #b0b0b0; stroke-width: 1.5; }
+    .vram-mark { font-size: 12px; font-weight: 700; fill: #1a1a1a; }
+    .vram-frontier { fill: none; stroke: #8a8a8a; stroke-width: 1; }
+    .frag-bg { fill: #ececec; }
+    .frag-line { stroke: #a8a8a8; stroke-width: 1.25; }
+    .unused-bg { fill: #f7f7f7; }
+    .unused-line { stroke: #7a7a7a; stroke-width: 1.25; }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e8e8e8; }
+      .bg { fill: #1c1c1c; }
+      .vram-label, .vram-note { fill: #a0a0a0; }
+      .vram-cell { fill: #2a2a2a; stroke: #c8c8c8; }
+      .vram-outline { stroke: #c8c8c8; }
+      .vram-band { stroke: #c8c8c8; }
+      .vram-ghost { stroke: #5a5a5a; }
+      .vram-mark { fill: #e8e8e8; }
+      .vram-frontier { stroke: #666; }
+      .frag-bg { fill: #202020; }
+      .frag-line { stroke: #6e6e6e; }
+      .unused-bg { fill: #1a1a1a; }
+      .unused-line { stroke: #8a8a8a; }
+    }
+  </style>
+  <defs>
+    <pattern id="frag-ext" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect class="frag-bg" width="7" height="7"/>
+      <path class="frag-line" d="M0,0 V7"/>
+    </pattern>
+    <pattern id="frag-int" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect class="unused-bg" width="6" height="6"/>
+      <path class="unused-line" d="M0,0 V6"/>
+    </pattern>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1280" height="750"/>
+
+  <text class="title" x="40" y="28">Ekrano VRAM - stills and blurs</text>
+  <text class="vram-label" x="40" y="48">A config / B scene / F lines / I ptcl / J segments / K output / C reduced / D tagmonoid / E path_bbox / G draw_reduced / H bin_header</text>
+
+  <path class="vram-frontier" d="M630,124 V164 M630,204 V244 M630,284 V324 M630,364 V404 M630,444 V464 H806 V484 M806,524 V564"/>
+
+  <!-- 1 still: during pathtag_reduce -->
+  <text class="vram-label" x="40" y="76">during pathtag_reduce</text>
+  <polygon class="vram-hole" points="40,84 980,84 984,124 40,124"/>
+  <rect class="vram-cell" x="40" y="84" width="26" height="40"/>
+  <rect class="vram-cell" x="66" y="84" width="112" height="40"/>
+  <rect class="vram-cell" x="178" y="84" width="100" height="40"/>
+  <rect class="vram-cell" x="290" y="84" width="118" height="40"/>
+  <rect class="vram-cell" x="408" y="84" width="106" height="40"/>
+  <rect class="vram-cell" x="514" y="84" width="116" height="40"/>
+  <rect class="vram-unused" x="170" y="84" width="8" height="40"/>
+  <rect class="vram-unused" x="178" y="84" width="100" height="40"/>
+  <rect class="vram-unused" x="290" y="84" width="118" height="40"/>
+  <rect class="vram-unused" x="408" y="84" width="106" height="40"/>
+  <rect class="vram-outline" x="66" y="84" width="112" height="40"/>
+  <rect class="vram-outline" x="178" y="84" width="100" height="40"/>
+  <rect class="vram-outline" x="290" y="84" width="118" height="40"/>
+  <rect class="vram-outline" x="408" y="84" width="106" height="40"/>
+  <path class="vram-band" d="M980,84 H40 V124 H984"/>
+  <text class="vram-mark" x="53" y="109" text-anchor="middle">A</text>
+  <text class="vram-mark" x="118" y="109" text-anchor="middle">B</text>
+  <text class="vram-mark" x="228" y="109" text-anchor="middle">F</text>
+  <text class="vram-mark" x="349" y="109" text-anchor="middle">I</text>
+  <text class="vram-mark" x="461" y="109" text-anchor="middle">J</text>
+  <text class="vram-mark" x="572" y="109" text-anchor="middle">K</text>
+  <g transform="rotate(-5 982 104)">
+    <rect class="vram-hole" x="982" y="84" width="258" height="40"/>
+    <rect class="vram-cell" x="982" y="84" width="46" height="40"/>
+    <rect class="vram-cell" x="1028" y="84" width="66" height="40"/>
+    <rect class="vram-cell" x="1094" y="84" width="50" height="40"/>
+    <rect class="vram-cell" x="1144" y="84" width="40" height="40"/>
+    <rect class="vram-cell" x="1184" y="84" width="56" height="40"/>
+    <rect class="vram-band" x="982" y="84" width="258" height="40"/>
+    <text class="vram-mark" x="1005" y="109" text-anchor="middle">C</text>
+  </g>
+
+  <!-- 2 still: during pathtag_scan -->
+  <text class="vram-label" x="40" y="156">during pathtag_scan</text>
+  <polygon class="vram-hole" points="40,164 980,164 984,204 40,204"/>
+  <rect class="vram-cell" x="40" y="164" width="26" height="40"/>
+  <rect class="vram-cell" x="66" y="164" width="112" height="40"/>
+  <rect class="vram-cell" x="178" y="164" width="100" height="40"/>
+  <rect class="vram-cell" x="290" y="164" width="118" height="40"/>
+  <rect class="vram-cell" x="408" y="164" width="106" height="40"/>
+  <rect class="vram-cell" x="514" y="164" width="116" height="40"/>
+  <rect class="vram-unused" x="170" y="164" width="8" height="40"/>
+  <rect class="vram-unused" x="178" y="164" width="100" height="40"/>
+  <rect class="vram-unused" x="290" y="164" width="118" height="40"/>
+  <rect class="vram-unused" x="408" y="164" width="106" height="40"/>
+  <rect class="vram-outline" x="66" y="164" width="112" height="40"/>
+  <rect class="vram-outline" x="178" y="164" width="100" height="40"/>
+  <rect class="vram-outline" x="290" y="164" width="118" height="40"/>
+  <rect class="vram-outline" x="408" y="164" width="106" height="40"/>
+  <path class="vram-band" d="M980,164 H40 V204 H984"/>
+  <text class="vram-mark" x="53" y="189" text-anchor="middle">A</text>
+  <text class="vram-mark" x="118" y="189" text-anchor="middle">B</text>
+  <text class="vram-mark" x="228" y="189" text-anchor="middle">F</text>
+  <text class="vram-mark" x="349" y="189" text-anchor="middle">I</text>
+  <text class="vram-mark" x="461" y="189" text-anchor="middle">J</text>
+  <text class="vram-mark" x="572" y="189" text-anchor="middle">K</text>
+  <g transform="rotate(-5 982 184)">
+    <rect class="vram-hole" x="982" y="164" width="258" height="40"/>
+    <rect class="vram-cell" x="982" y="164" width="46" height="40"/>
+    <rect class="vram-cell" x="1028" y="164" width="66" height="40"/>
+    <rect class="vram-cell" x="1094" y="164" width="50" height="40"/>
+    <rect class="vram-cell" x="1144" y="164" width="40" height="40"/>
+    <rect class="vram-cell" x="1184" y="164" width="56" height="40"/>
+    <rect class="vram-band" x="982" y="164" width="258" height="40"/>
+    <text class="vram-mark" x="1005" y="189" text-anchor="middle">C</text>
+    <text class="vram-mark" x="1061" y="189" text-anchor="middle">D</text>
+    <text class="vram-mark" x="1119" y="189" text-anchor="middle">E</text>
+  </g>
+
+  <!-- 3 still: during binning -->
+  <text class="vram-label" x="40" y="236">during binning</text>
+  <polygon class="vram-hole" points="40,244 980,244 984,284 40,284"/>
+  <rect class="vram-cell" x="40" y="244" width="26" height="40"/>
+  <rect class="vram-cell" x="66" y="244" width="112" height="40"/>
+  <rect class="vram-cell" x="178" y="244" width="100" height="40"/>
+  <rect class="vram-cell" x="290" y="244" width="118" height="40"/>
+  <rect class="vram-cell" x="408" y="244" width="106" height="40"/>
+  <rect class="vram-cell" x="514" y="244" width="116" height="40"/>
+  <rect class="vram-unused" x="170" y="244" width="8" height="40"/>
+  <rect class="vram-unused" x="256" y="244" width="22" height="40"/>
+  <rect class="vram-unused" x="290" y="244" width="118" height="40"/>
+  <rect class="vram-unused" x="408" y="244" width="106" height="40"/>
+  <rect class="vram-outline" x="66" y="244" width="112" height="40"/>
+  <rect class="vram-outline" x="178" y="244" width="100" height="40"/>
+  <rect class="vram-outline" x="290" y="244" width="118" height="40"/>
+  <rect class="vram-outline" x="408" y="244" width="106" height="40"/>
+  <path class="vram-band" d="M980,244 H40 V284 H984"/>
+  <text class="vram-mark" x="53" y="269" text-anchor="middle">A</text>
+  <text class="vram-mark" x="118" y="269" text-anchor="middle">B</text>
+  <text class="vram-mark" x="217" y="269" text-anchor="middle">F</text>
+  <text class="vram-mark" x="349" y="269" text-anchor="middle">I</text>
+  <text class="vram-mark" x="461" y="269" text-anchor="middle">J</text>
+  <text class="vram-mark" x="572" y="269" text-anchor="middle">K</text>
+  <g transform="rotate(-5 982 264)">
+    <rect class="vram-hole" x="982" y="244" width="258" height="40"/>
+    <rect class="vram-cell" x="982" y="244" width="46" height="40"/>
+    <rect class="vram-cell" x="1028" y="244" width="66" height="40"/>
+    <rect class="vram-cell" x="1094" y="244" width="50" height="40"/>
+    <rect class="vram-cell" x="1144" y="244" width="40" height="40"/>
+    <rect class="vram-cell" x="1184" y="244" width="56" height="40"/>
+    <rect class="vram-band" x="982" y="244" width="258" height="40"/>
+    <text class="vram-mark" x="1164" y="269" text-anchor="middle">G</text>
+    <text class="vram-mark" x="1212" y="269" text-anchor="middle">H</text>
+  </g>
+
+  <!-- 4 still: during fine -->
+  <text class="vram-label" x="40" y="316">during fine - every scratch cell resident, none of them owned</text>
+  <polygon class="vram-hole" points="40,324 980,324 984,364 40,364"/>
+  <rect class="vram-cell" x="40" y="324" width="26" height="40"/>
+  <rect class="vram-cell" x="66" y="324" width="112" height="40"/>
+  <rect class="vram-cell" x="178" y="324" width="100" height="40"/>
+  <rect class="vram-cell" x="290" y="324" width="118" height="40"/>
+  <rect class="vram-cell" x="408" y="324" width="106" height="40"/>
+  <rect class="vram-cell" x="514" y="324" width="116" height="40"/>
+  <rect class="vram-unused" x="170" y="324" width="8" height="40"/>
+  <rect class="vram-unused" x="256" y="324" width="22" height="40"/>
+  <rect class="vram-unused" x="398" y="324" width="10" height="40"/>
+  <rect class="vram-unused" x="492" y="324" width="22" height="40"/>
+  <rect class="vram-outline" x="66" y="324" width="112" height="40"/>
+  <rect class="vram-outline" x="178" y="324" width="100" height="40"/>
+  <rect class="vram-outline" x="290" y="324" width="118" height="40"/>
+  <rect class="vram-outline" x="408" y="324" width="106" height="40"/>
+  <path class="vram-band" d="M980,324 H40 V364 H984"/>
+  <text class="vram-mark" x="53" y="349" text-anchor="middle">A</text>
+  <text class="vram-mark" x="118" y="349" text-anchor="middle">B</text>
+  <text class="vram-mark" x="217" y="349" text-anchor="middle">F</text>
+  <text class="vram-mark" x="344" y="349" text-anchor="middle">I</text>
+  <text class="vram-mark" x="450" y="349" text-anchor="middle">J</text>
+  <text class="vram-mark" x="572" y="349" text-anchor="middle">K</text>
+  <g transform="rotate(-5 982 344)">
+    <rect class="vram-hole" x="982" y="324" width="258" height="40"/>
+    <rect class="vram-cell" x="982" y="324" width="46" height="40"/>
+    <rect class="vram-cell" x="1028" y="324" width="66" height="40"/>
+    <rect class="vram-cell" x="1094" y="324" width="50" height="40"/>
+    <rect class="vram-cell" x="1144" y="324" width="40" height="40"/>
+    <rect class="vram-cell" x="1184" y="324" width="56" height="40"/>
+    <rect class="vram-band" x="982" y="324" width="258" height="40"/>
+  </g>
+
+  <!-- 5 blur: frame N -->
+  <text class="vram-label" x="40" y="396">frame N - the blur carries every letter at once; this is what Ekrano allocates</text>
+  <polygon class="vram-hole" points="40,404 980,404 984,444 40,444"/>
+  <rect class="vram-cell" x="40" y="404" width="26" height="40"/>
+  <rect class="vram-cell" x="66" y="404" width="112" height="40"/>
+  <rect class="vram-cell" x="178" y="404" width="100" height="40"/>
+  <rect class="vram-cell" x="290" y="404" width="118" height="40"/>
+  <rect class="vram-cell" x="408" y="404" width="106" height="40"/>
+  <rect class="vram-cell" x="514" y="404" width="116" height="40"/>
+  <rect class="vram-unused" x="170" y="404" width="8" height="40"/>
+  <rect class="vram-unused" x="256" y="404" width="22" height="40"/>
+  <rect class="vram-unused" x="398" y="404" width="10" height="40"/>
+  <rect class="vram-unused" x="492" y="404" width="22" height="40"/>
+  <rect class="vram-outline" x="66" y="404" width="112" height="40"/>
+  <rect class="vram-outline" x="178" y="404" width="100" height="40"/>
+  <rect class="vram-outline" x="290" y="404" width="118" height="40"/>
+  <rect class="vram-outline" x="408" y="404" width="106" height="40"/>
+  <path class="vram-band" d="M980,404 H40 V444 H984"/>
+  <path class="vram-ghost" d="M983,407 H43 V447 H987"/>
+  <text class="vram-mark" x="53" y="429" text-anchor="middle">A</text>
+  <text class="vram-mark" x="118" y="429" text-anchor="middle">B</text>
+  <text class="vram-mark" x="217" y="429" text-anchor="middle">F</text>
+  <text class="vram-mark" x="344" y="429" text-anchor="middle">I</text>
+  <text class="vram-mark" x="450" y="429" text-anchor="middle">J</text>
+  <text class="vram-mark" x="572" y="429" text-anchor="middle">K</text>
+  <g transform="rotate(-5 982 424)">
+    <rect class="vram-hole" x="982" y="404" width="258" height="40"/>
+    <rect class="vram-cell" x="982" y="404" width="46" height="40"/>
+    <rect class="vram-cell" x="1028" y="404" width="66" height="40"/>
+    <rect class="vram-cell" x="1094" y="404" width="50" height="40"/>
+    <rect class="vram-cell" x="1144" y="404" width="40" height="40"/>
+    <rect class="vram-cell" x="1184" y="404" width="56" height="40"/>
+    <rect class="vram-band" x="982" y="404" width="258" height="40"/>
+    <path class="vram-ghost" d="M985,407 H1243 V447 H985"/>
+    <text class="vram-mark" x="1005" y="429" text-anchor="middle">C</text>
+    <text class="vram-mark" x="1061" y="429" text-anchor="middle">D</text>
+    <text class="vram-mark" x="1119" y="429" text-anchor="middle">E</text>
+    <text class="vram-mark" x="1164" y="429" text-anchor="middle">G</text>
+    <text class="vram-mark" x="1212" y="429" text-anchor="middle">H</text>
+  </g>
+
+  <!-- 6 blur: frame N+2, I regrown -->
+  <text class="vram-label" x="40" y="476">frame N+2 - I regrown; the old span is stranded</text>
+  <polygon class="vram-hole" points="40,484 980,484 984,524 40,524"/>
+  <rect class="vram-cell" x="40" y="484" width="26" height="40"/>
+  <rect class="vram-cell" x="66" y="484" width="112" height="40"/>
+  <rect class="vram-cell" x="178" y="484" width="100" height="40"/>
+  <rect class="vram-cell" x="408" y="484" width="106" height="40"/>
+  <rect class="vram-cell" x="514" y="484" width="116" height="40"/>
+  <rect class="vram-cell" x="630" y="484" width="176" height="40"/>
+  <rect class="vram-unused" x="170" y="484" width="8" height="40"/>
+  <rect class="vram-unused" x="256" y="484" width="22" height="40"/>
+  <rect class="vram-unused" x="492" y="484" width="22" height="40"/>
+  <rect class="vram-unused" x="746" y="484" width="60" height="40"/>
+  <rect class="vram-outline" x="66" y="484" width="112" height="40"/>
+  <rect class="vram-outline" x="178" y="484" width="100" height="40"/>
+  <rect class="vram-outline" x="408" y="484" width="106" height="40"/>
+  <rect class="vram-outline" x="630" y="484" width="176" height="40"/>
+  <path class="vram-band" d="M980,484 H40 V524 H984"/>
+  <path class="vram-ghost" d="M983,487 H43 V527 H987"/>
+  <text class="vram-mark" x="53" y="509" text-anchor="middle">A</text>
+  <text class="vram-mark" x="118" y="509" text-anchor="middle">B</text>
+  <text class="vram-mark" x="217" y="509" text-anchor="middle">F</text>
+  <text class="vram-mark" x="450" y="509" text-anchor="middle">J</text>
+  <text class="vram-mark" x="572" y="509" text-anchor="middle">K</text>
+  <text class="vram-mark" x="688" y="509" text-anchor="middle">I</text>
+  <g transform="rotate(-5 982 504)">
+    <rect class="vram-hole" x="982" y="484" width="258" height="40"/>
+    <rect class="vram-cell" x="982" y="484" width="46" height="40"/>
+    <rect class="vram-cell" x="1028" y="484" width="66" height="40"/>
+    <rect class="vram-cell" x="1094" y="484" width="50" height="40"/>
+    <rect class="vram-cell" x="1144" y="484" width="40" height="40"/>
+    <rect class="vram-cell" x="1184" y="484" width="56" height="40"/>
+    <rect class="vram-band" x="982" y="484" width="258" height="40"/>
+    <path class="vram-ghost" d="M985,487 H1243 V527 H985"/>
+    <text class="vram-mark" x="1005" y="509" text-anchor="middle">C</text>
+    <text class="vram-mark" x="1061" y="509" text-anchor="middle">D</text>
+    <text class="vram-mark" x="1119" y="509" text-anchor="middle">E</text>
+    <text class="vram-mark" x="1164" y="509" text-anchor="middle">G</text>
+    <text class="vram-mark" x="1212" y="509" text-anchor="middle">H</text>
+  </g>
+
+  <!-- 7 blur: frame N+9, buffer_sizes mismatch -->
+  <text class="vram-label" x="40" y="556">frame N+9 - buffer_sizes mismatch; scratch resized and the old set parked; J reclaims the stranded span</text>
+  <polygon class="vram-hole" points="40,564 854,564 858,604 40,604"/>
+  <rect class="vram-cell" x="40" y="564" width="26" height="40"/>
+  <rect class="vram-cell" x="66" y="564" width="112" height="40"/>
+  <rect class="vram-cell" x="178" y="564" width="100" height="40"/>
+  <rect class="vram-cell" x="290" y="564" width="106" height="40"/>
+  <rect class="vram-cell" x="514" y="564" width="116" height="40"/>
+  <rect class="vram-cell" x="630" y="564" width="176" height="40"/>
+  <rect class="vram-unused" x="170" y="564" width="8" height="40"/>
+  <rect class="vram-unused" x="256" y="564" width="22" height="40"/>
+  <rect class="vram-unused" x="374" y="564" width="22" height="40"/>
+  <rect class="vram-unused" x="746" y="564" width="60" height="40"/>
+  <rect class="vram-outline" x="66" y="564" width="112" height="40"/>
+  <rect class="vram-outline" x="178" y="564" width="100" height="40"/>
+  <rect class="vram-outline" x="290" y="564" width="106" height="40"/>
+  <rect class="vram-outline" x="630" y="564" width="176" height="40"/>
+  <path class="vram-band" d="M854,564 H40 V604 H858"/>
+  <path class="vram-ghost" d="M857,567 H43 V607 H861"/>
+  <text class="vram-mark" x="53" y="589" text-anchor="middle">A</text>
+  <text class="vram-mark" x="118" y="589" text-anchor="middle">B</text>
+  <text class="vram-mark" x="217" y="589" text-anchor="middle">F</text>
+  <text class="vram-mark" x="332" y="589" text-anchor="middle">J</text>
+  <text class="vram-mark" x="572" y="589" text-anchor="middle">K</text>
+  <text class="vram-mark" x="688" y="589" text-anchor="middle">I</text>
+  <g transform="rotate(-5 856 584)">
+    <rect class="vram-hole" x="856" y="564" width="384" height="40"/>
+    <rect class="vram-cell" x="856" y="564" width="66" height="40"/>
+    <rect class="vram-cell" x="928" y="564" width="50" height="40"/>
+    <rect class="vram-cell" x="978" y="564" width="52" height="40"/>
+    <rect class="vram-cell" x="1030" y="564" width="72" height="40"/>
+    <rect class="vram-cell" x="1102" y="564" width="44" height="40"/>
+    <rect class="vram-cell" x="1146" y="564" width="44" height="40"/>
+    <rect class="vram-cell" x="1190" y="564" width="50" height="40"/>
+    <rect class="vram-band" x="856" y="564" width="384" height="40"/>
+    <path class="vram-ghost" d="M859,567 H1243 V607 H859"/>
+    <text class="vram-mark" x="1004" y="589" text-anchor="middle">C</text>
+    <text class="vram-mark" x="1066" y="589" text-anchor="middle">D</text>
+    <text class="vram-mark" x="1124" y="589" text-anchor="middle">E</text>
+    <text class="vram-mark" x="1168" y="589" text-anchor="middle">G</text>
+    <text class="vram-mark" x="1215" y="589" text-anchor="middle">H</text>
+  </g>
+
+  <text class="vram-note" x="40" y="648">Widths ordinal, not to scale. Fine hatch is allocated but unused; a cell with no tail is full. The crease in the border is the frontier of the tilt.</text>
+  <text class="vram-note" x="40" y="678">A letter marks the parcel that owns a cell at that moment.</text>
+  <text class="vram-note" x="40" y="696">Stills are instantaneous. Blurs (doubled outline) integrate a whole frame and carry every letter that appeared during it. Ekrano allocates the blur.</text>
+  <text class="vram-note" x="40" y="714">Scratch cells never move across frames N and N+2: Ekrano parks them in PersistentState, so they never round-trip the pool while buffer_sizes matches.</text>
+  <text class="vram-note" x="40" y="732">A mismatch releases all of them at once. Sizes that did not change come back identical, which is how J lands in the span the old I left behind.</text>
+</svg>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Scratch lease recording and derived scheme</title>
+  <desc id="desc">Recording on the left. Derived graph on the right: inaugural write of A then public read of A, with an arrow inferred from ownership.</desc>
+  <style>
+    .bg { fill: #f0f0f0; }
+    .rec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 13px; fill: #1a1a1a; }
+    .nl { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; fill: #1a1a1a; }
+    .id-mark { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+    .id-lit { fill: #1a1a1a; }
+    .id-sat { fill: #f4f4f4; }
+    .split { stroke: #b0b0b0; stroke-width: 1; }
+    .node { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .claim-public { fill: #3a9a5c; stroke: #1d4a2e; stroke-width: 1.75; }
+    .claim-inaugural { fill: #e0b01a; stroke: #7a5c08; stroke-width: 1.75; stroke-dasharray: 4 2.5; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1c1c1c; }
+      .rec, .nl { fill: #e8e8e8; }
+      .split { stroke: #666; }
+      .node { fill: #2a2a2a; stroke: #c8c8c8; }
+      .arrow { stroke: #c8c8c8; }
+      .claim-public { fill: #4cba72; stroke: #b8f0c8; }
+      .claim-inaugural { fill: #e8c03a; stroke: #ffe9a0; }
+      .id-lit { fill: #1a1a1a; }
+      .id-sat { fill: #f4f4f4; }
+      .ah { fill: #c8c8c8; }
+    }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path class="ah" d="M0,0 L8,4 L0,8 z" fill="#3d3d3d"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="900" height="220"/>
+
+  <text class="rec" x="32" y="64">Dispatch &quot;coarse&quot;:</text>
+  <text class="rec" x="48" y="84">write A</text>
+  <text class="rec" x="32" y="116">Dispatch &quot;fine&quot;:</text>
+  <text class="rec" x="48" y="136">read A</text>
+
+  <line class="split" x1="300" y1="32" x2="300" y2="188"/>
+
+  <line class="arrow" x1="500" y1="110" x2="618" y2="110" marker-end="url(#arrowhead)"/>
+  <rect class="node" x="360" y="86" width="140" height="48" rx="24"/>
+  <text class="nl" x="430" y="116" text-anchor="middle">coarse</text>
+  <rect class="claim-inaugural" x="416" y="66" width="28" height="28"/>
+  <text class="id-mark id-lit" x="430" y="86" text-anchor="middle">A</text>
+  <rect class="node" x="630" y="86" width="140" height="48" rx="24"/>
+  <text class="nl" x="700" y="116" text-anchor="middle">fine</text>
+  <rect class="claim-public" x="686" y="66" width="28" height="28"/>
+  <text class="id-mark id-sat" x="700" y="86" text-anchor="middle">A</text>
+</svg>
