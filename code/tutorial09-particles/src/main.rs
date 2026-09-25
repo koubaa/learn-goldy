@@ -14,20 +14,16 @@ use winit::window::Window;
 
 const NUM_PARTICLES: u32 = 1024;
 
-#[repr(C)]
-#[derive(Copy, Clone, bytemuck::Pod, bytemuck::Zeroable)]
+#[goldy::gpu]
 struct Particle {
     position: [f32; 2],
     velocity: [f32; 2],
 }
-impl goldy::StructuredBufferElement for Particle {}
 
-#[repr(C)]
-#[derive(Copy, Clone, bytemuck::Pod, bytemuck::Zeroable)]
+#[goldy::gpu]
 struct SimParams {
     delta_time: f32,
 }
-impl goldy::StructuredBufferElement for SimParams {}
 
 struct App {
     ctx: Option<goldy::Context>,
@@ -172,8 +168,16 @@ impl Scene for App {
         let particle_buffer = device.acquire_buffer_with_data(&particles, BufferKind::Scattered)?;
         let params_buffer = device.acquire_buffer_sized::<SimParams>(1, BufferKind::Broadcast, BufferFlags::empty())?;
 
-        let compute_shader = ShaderModule::from_slang(&device, include_str!("../../shaders/particle_update.slang"))?;
-        let render_shader = ShaderModule::from_slang(&device, include_str!("../../shaders/particle_render.slang"))?;
+        let compute_shader = ShaderModule::from_slang_with_gpu_types(
+            &device,
+            include_str!("../../shaders/particle_update.slang"),
+            &[Particle::GPU_TYPE, SimParams::GPU_TYPE],
+        )?;
+        let render_shader = ShaderModule::from_slang_with_gpu_types(
+            &device,
+            include_str!("../../shaders/particle_render.slang"),
+            &[Particle::GPU_TYPE],
+        )?;
         let compute_pipeline = ComputePipeline::new(&device, &compute_shader)?;
         let render_pipeline = Self::create_pipeline(&device, &render_shader, format)?;
 
@@ -192,7 +196,7 @@ impl Scene for App {
         let mut upload_scheme = Scheme::new(&ctx);
         let params_deposit = MemoryExchange::new(&ctx).bind_deposit(
             &mut upload_scheme,
-            DepositTarget::buffer(&params_buffer, std::mem::size_of::<SimParams>() as u64),
+            DepositTarget::buffer_elements::<SimParams>(&params_buffer, 1),
         )?;
 
         self.ctx = Some(ctx);
@@ -224,7 +228,7 @@ impl Scene for App {
         self.params_deposit
             .as_ref()
             .unwrap()
-            .write(0, bytemuck::bytes_of(&SimParams { delta_time: dt }))?;
+            .write_data(0, &[SimParams { delta_time: dt }])?;
         self.upload_scheme.as_mut().unwrap().submit()?;
 
         let mut submission = self.scheme.as_mut().unwrap().submit()?;

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1190 450"
+     role="img" aria-labelledby="title desc">
+  <title id="title">A four-stage chain over scheme-local temporaries, recorded and fused</title>
+  <desc id="desc">Chapter 22 crate tutorial22-temporaries, second scheme. Top: the recorded graph. double reads X and writes temporary a, inc reads a and writes temporary b, triple reads b and writes temporary c, inc_again reads c and writes buffer Y. Dotted rings mark temporaries. Before the fused plan promotes, a and c share one pool buffer. Bottom: the execution plan, one dispatch that reads X and writes Y. a, b and c exist only in registers and have no storage. The host takes Y.</desc>
+  <style>
+    .bg { fill: #f0f0f0; }
+    .rec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 13px; fill: #1a1a1a; }
+    .nl { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; fill: #1a1a1a; }
+    .small { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; fill: #5c5c5c; }
+    .id-mark { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+    .id-sat { fill: #f4f4f4; }
+    .split { stroke: #b0b0b0; stroke-width: 1; }
+    .scheme { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .exch { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign { fill: #ffffff; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign-mark { fill: #1a1a1a; }
+    .node { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .claim-public { fill: #3a9a5c; stroke: #1d4a2e; stroke-width: 1.75; }
+    .claim-private { fill: #c94a4a; stroke: #6b1f1f; stroke-width: 1.75; }
+    .temp-ring { fill: none; stroke: #3d3d3d; stroke-width: 1.25; stroke-dasharray: 2 2; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1c1c1c; }
+      .rec, .nl { fill: #e8e8e8; }
+      .small { fill: #a0a0a0; }
+      .split { stroke: #666; }
+      .scheme { stroke: #c8c8c8; }
+      .exch { fill: #2a2a2a; stroke: #c8c8c8; }
+      .foreign { fill: #ffffff; stroke: #c8c8c8; }
+      .foreign-mark { fill: #1a1a1a; }
+      .node { fill: #2a2a2a; stroke: #c8c8c8; }
+      .arrow { stroke: #c8c8c8; }
+      .claim-public { fill: #4cba72; stroke: #b8f0c8; }
+      .claim-private { fill: #e06666; stroke: #ffc0c0; }
+      .temp-ring { stroke: #c8c8c8; }
+      .id-sat { fill: #f4f4f4; }
+      .ah { fill: #c8c8c8; }
+    }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path class="ah" d="M0,0 L8,4 L0,8 z" fill="#3d3d3d"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1190" height="450"/>
+
+  <text class="rec" x="24" y="48">Scheme, automatic fusion on:</text>
+  <text class="rec" x="24" y="68">temporaries a, b, c</text>
+  <text class="rec" x="24" y="100">Dispatch &quot;double&quot;:</text>
+  <text class="rec" x="40" y="120">read X, write a</text>
+  <text class="rec" x="24" y="144">Dispatch &quot;inc&quot;:</text>
+  <text class="rec" x="40" y="164">read a, write b</text>
+  <text class="rec" x="24" y="188">Dispatch &quot;triple&quot;:</text>
+  <text class="rec" x="40" y="208">read b, write c</text>
+  <text class="rec" x="24" y="232">Dispatch &quot;inc_again&quot;:</text>
+  <text class="rec" x="40" y="252">read c, write Y</text>
+  <text class="rec" x="24" y="280">Host: take Y</text>
+
+  <line class="split" x1="330" y1="24" x2="330" y2="426"/>
+
+  <line class="arrow" x1="520" y1="134" x2="558" y2="134" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="690" y1="134" x2="728" y2="134" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="860" y1="134" x2="898" y2="134" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="1030" y1="134" x2="1068" y2="134" marker-end="url(#arrowhead)"/>
+  <rect class="scheme" x="360" y="36" width="720" height="180"/>
+  <polygon class="exch" points="1068,110 1068,158 1116,134"/>
+  <circle class="foreign" cx="1150" cy="134" r="16"/>
+  <text class="id-mark foreign-mark" x="1150" y="139" text-anchor="middle">Y</text>
+
+  <rect class="node" x="390" y="110" width="130" height="48" rx="24"/>
+  <text class="nl" x="455" y="140" text-anchor="middle">double</text>
+  <rect class="claim-public" x="404" y="90" width="28" height="28"/>
+  <text class="id-mark id-sat" x="418" y="110" text-anchor="middle">X</text>
+  <rect class="claim-private" x="448" y="90" width="28" height="28"/>
+  <rect class="temp-ring" x="444" y="86" width="36" height="36" rx="4"/>
+  <text class="id-mark id-sat" x="462" y="110" text-anchor="middle">a</text>
+
+  <rect class="node" x="560" y="110" width="130" height="48" rx="24"/>
+  <text class="nl" x="625" y="140" text-anchor="middle">inc</text>
+  <rect class="claim-public" x="574" y="90" width="28" height="28"/>
+  <rect class="temp-ring" x="570" y="86" width="36" height="36" rx="4"/>
+  <text class="id-mark id-sat" x="588" y="110" text-anchor="middle">a</text>
+  <rect class="claim-private" x="618" y="90" width="28" height="28"/>
+  <rect class="temp-ring" x="614" y="86" width="36" height="36" rx="4"/>
+  <text class="id-mark id-sat" x="632" y="110" text-anchor="middle">b</text>
+
+  <rect class="node" x="730" y="110" width="130" height="48" rx="24"/>
+  <text class="nl" x="795" y="140" text-anchor="middle">triple</text>
+  <rect class="claim-public" x="744" y="90" width="28" height="28"/>
+  <rect class="temp-ring" x="740" y="86" width="36" height="36" rx="4"/>
+  <text class="id-mark id-sat" x="758" y="110" text-anchor="middle">b</text>
+  <rect class="claim-private" x="788" y="90" width="28" height="28"/>
+  <rect class="temp-ring" x="784" y="86" width="36" height="36" rx="4"/>
+  <text class="id-mark id-sat" x="802" y="110" text-anchor="middle">c</text>
+
+  <rect class="node" x="900" y="110" width="130" height="48" rx="24"/>
+  <text class="nl" x="965" y="140" text-anchor="middle">inc_again</text>
+  <rect class="claim-public" x="914" y="90" width="28" height="28"/>
+  <rect class="temp-ring" x="910" y="86" width="36" height="36" rx="4"/>
+  <text class="id-mark id-sat" x="928" y="110" text-anchor="middle">c</text>
+  <rect class="claim-private" x="958" y="90" width="28" height="28"/>
+  <text class="id-mark id-sat" x="972" y="110" text-anchor="middle">Y</text>
+  <text class="small" x="380" y="202">recorded graph &#183; four dispatches; until the plan promotes, a and c share one pool buffer</text>
+
+  <line class="arrow" x1="720" y1="344" x2="1068" y2="344" marker-end="url(#arrowhead)"/>
+  <rect class="scheme" x="360" y="246" width="720" height="180"/>
+  <polygon class="exch" points="1068,320 1068,368 1116,344"/>
+  <circle class="foreign" cx="1150" cy="344" r="16"/>
+  <text class="id-mark foreign-mark" x="1150" y="349" text-anchor="middle">Y</text>
+
+  <rect class="node" x="390" y="320" width="330" height="48" rx="24"/>
+  <text class="nl" x="555" y="350" text-anchor="middle">double+inc+triple+inc_again</text>
+  <rect class="claim-public" x="410" y="300" width="28" height="28"/>
+  <text class="id-mark id-sat" x="424" y="320" text-anchor="middle">X</text>
+  <rect class="claim-private" x="454" y="300" width="28" height="28"/>
+  <text class="id-mark id-sat" x="468" y="320" text-anchor="middle">Y</text>
+  <text class="small" x="380" y="412">execution plan &#183; one dispatch; a, b and c live in registers and bind no storage</text>
+</svg>

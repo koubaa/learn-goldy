@@ -5,6 +5,8 @@
 Goal: sample an `Interpolated` texture with a `Filter` (sampler). Categories
 again: the hardware that filters is not the hardware that scatters.
 
+<img src="../figures/textured-quad.svg" alt="textured_quad pass: read V and T, inaugural C" />
+
 The shader names resources as parameters. Goldy binds them by **pipeline
 name**, not by slot index:
 

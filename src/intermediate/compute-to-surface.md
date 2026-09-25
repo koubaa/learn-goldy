@@ -5,7 +5,7 @@
 Goal: write pixels from compute **directly** into the drawable. No
 `RenderPipeline`, no vertex buffer.
 
-<img src="../figures/07-compute-to-surface.svg" alt="Compute writes B, surface withdraws B" />
+<img src="../figures/07-compute-to-surface.svg" alt="Compute writes B, surface presents B" />
 
 `SurfaceExchange::bind_destination` returns a `PresentLease` plus a
 `Transaction`. The node claims that lease as `DirectSpatial` output.

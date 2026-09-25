@@ -1,24 +1,20 @@
 //! Chapter 7 — Depth buffer and the render cluster (two draws, one node).
 
-use bytemuck::{Pod, Zeroable};
 use goldy::{
     Buffer, BufferKind, Color, CompareFunction, DepthFormat, DepthStencilState, Instance, Lease, LeaseRenderTarget,
     NodeAccess, RenderPipeline, RenderPipelineDesc, RequestAdapterOptions, RuntimeDescriptor, Scheme, ShaderModule,
-    SurfaceConfig, SurfaceExchange, TargetLoad, Texture, TextureFormat, Transaction, VertexAttribute,
-    VertexBufferLayout, VertexFormat,
+    SurfaceConfig, SurfaceExchange, TargetLoad, Texture, TextureFormat, Transaction, VertexBufferLayout,
 };
 use learn_goldy_common::{capture_readback, render_pipeline, run_scene, CaptureDump, Scene};
 use std::sync::Arc;
 use winit::dpi::PhysicalSize;
 use winit::window::Window;
 
-#[derive(Clone, Copy, Pod, Zeroable)]
-#[repr(C)]
+#[goldy::gpu]
 struct DepthVertex {
     position: [f32; 3],
     color: [f32; 4],
 }
-impl goldy::StructuredBufferElement for DepthVertex {}
 
 impl DepthVertex {
     const fn new(x: f32, y: f32, z: f32, r: f32, g: f32, b: f32) -> Self {
@@ -30,21 +26,9 @@ impl DepthVertex {
 }
 
 fn depth_vertex_layout() -> VertexBufferLayout {
-    VertexBufferLayout {
-        stride: std::mem::size_of::<DepthVertex>() as u32,
-        attributes: vec![
-            VertexAttribute {
-                location: 0,
-                format: VertexFormat::Float32x3,
-                offset: 0,
-            },
-            VertexAttribute {
-                location: 1,
-                format: VertexFormat::Float32x4,
-                offset: 12,
-            },
-        ],
-    }
+    DepthVertex::GPU_TYPE
+        .vertex_buffer_layout()
+        .expect("depth vertex layout")
 }
 
 fn quad(x0: f32, y0: f32, x1: f32, y1: f32, z: f32, rgb: [f32; 3]) -> [DepthVertex; 6] {

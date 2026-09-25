@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 430"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Recorded graph and execution plan under automatic fusion</title>
+  <desc id="desc">Chapter 21 crate tutorial21-auto-fusion, after shift is recorded. Top: the recorded graph, which is never rewritten: scale reads X and writes T, bias reads T and writes Y, shift reads a neighbour element of Y and writes W. Bottom: the execution plan the scheme derives and submits: one fused dispatch scale+bias that reads X and writes T and Y, then shift, which stays separate because it reads another thread's element of Y. The host takes W.</desc>
+  <style>
+    .bg { fill: #f0f0f0; }
+    .rec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 13px; fill: #1a1a1a; }
+    .nl { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; fill: #1a1a1a; }
+    .small { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; fill: #5c5c5c; }
+    .id-mark { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+    .id-sat { fill: #f4f4f4; }
+    .split { stroke: #b0b0b0; stroke-width: 1; }
+    .scheme { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .exch { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign { fill: #ffffff; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign-mark { fill: #1a1a1a; }
+    .node { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .claim-public { fill: #3a9a5c; stroke: #1d4a2e; stroke-width: 1.75; }
+    .claim-private { fill: #c94a4a; stroke: #6b1f1f; stroke-width: 1.75; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1c1c1c; }
+      .rec, .nl { fill: #e8e8e8; }
+      .small { fill: #a0a0a0; }
+      .split { stroke: #666; }
+      .scheme { stroke: #c8c8c8; }
+      .exch { fill: #2a2a2a; stroke: #c8c8c8; }
+      .foreign { fill: #ffffff; stroke: #c8c8c8; }
+      .foreign-mark { fill: #1a1a1a; }
+      .node { fill: #2a2a2a; stroke: #c8c8c8; }
+      .arrow { stroke: #c8c8c8; }
+      .claim-public { fill: #4cba72; stroke: #b8f0c8; }
+      .claim-private { fill: #e06666; stroke: #ffc0c0; }
+      .id-sat { fill: #f4f4f4; }
+      .ah { fill: #c8c8c8; }
+    }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path class="ah" d="M0,0 L8,4 L0,8 z" fill="#3d3d3d"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1130" height="430"/>
+
+  <text class="rec" x="24" y="48">Scheme, automatic fusion on:</text>
+  <text class="rec" x="24" y="80">Dispatch &quot;scale&quot;:</text>
+  <text class="rec" x="40" y="100">read X, write T</text>
+  <text class="rec" x="24" y="124">Dispatch &quot;bias&quot;:</text>
+  <text class="rec" x="40" y="144">read T, write Y</text>
+  <text class="rec" x="24" y="168">Dispatch &quot;shift&quot;:</text>
+  <text class="rec" x="40" y="188">read Y[i + 1]</text>
+  <text class="rec" x="40" y="208">write W</text>
+  <text class="rec" x="24" y="236">Host: take W</text>
+
+  <line class="split" x1="330" y1="24" x2="330" y2="406"/>
+
+  <line class="arrow" x1="540" y1="124" x2="588" y2="124" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="740" y1="124" x2="788" y2="124" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="940" y1="124" x2="1008" y2="124" marker-end="url(#arrowhead)"/>
+  <rect class="scheme" x="360" y="36" width="660" height="170"/>
+  <polygon class="exch" points="1008,100 1008,148 1056,124"/>
+  <circle class="foreign" cx="1090" cy="124" r="16"/>
+  <text class="id-mark foreign-mark" x="1090" y="129" text-anchor="middle">W</text>
+
+  <rect class="node" x="390" y="100" width="150" height="48" rx="24"/>
+  <text class="nl" x="465" y="130" text-anchor="middle">scale</text>
+  <rect class="claim-public" x="408" y="80" width="28" height="28"/>
+  <text class="id-mark id-sat" x="422" y="100" text-anchor="middle">X</text>
+  <rect class="claim-private" x="452" y="80" width="28" height="28"/>
+  <text class="id-mark id-sat" x="466" y="100" text-anchor="middle">T</text>
+
+  <rect class="node" x="590" y="100" width="150" height="48" rx="24"/>
+  <text class="nl" x="665" y="130" text-anchor="middle">bias</text>
+  <rect class="claim-public" x="608" y="80" width="28" height="28"/>
+  <text class="id-mark id-sat" x="622" y="100" text-anchor="middle">T</text>
+  <rect class="claim-private" x="652" y="80" width="28" height="28"/>
+  <text class="id-mark id-sat" x="666" y="100" text-anchor="middle">Y</text>
+
+  <rect class="node" x="790" y="100" width="150" height="48" rx="24"/>
+  <text class="nl" x="865" y="130" text-anchor="middle">shift</text>
+  <rect class="claim-public" x="808" y="80" width="28" height="28"/>
+  <text class="id-mark id-sat" x="822" y="100" text-anchor="middle">Y</text>
+  <rect class="claim-private" x="852" y="80" width="28" height="28"/>
+  <text class="id-mark id-sat" x="866" y="100" text-anchor="middle">W</text>
+  <text class="small" x="380" y="192">recorded graph &#183; three dispatches; NodeIds and set_node_param address these</text>
+
+  <line class="arrow" x1="640" y1="324" x2="688" y2="324" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="840" y1="324" x2="1008" y2="324" marker-end="url(#arrowhead)"/>
+  <rect class="scheme" x="360" y="236" width="660" height="170"/>
+  <polygon class="exch" points="1008,300 1008,348 1056,324"/>
+  <circle class="foreign" cx="1090" cy="324" r="16"/>
+  <text class="id-mark foreign-mark" x="1090" y="329" text-anchor="middle">W</text>
+
+  <rect class="node" x="390" y="300" width="250" height="48" rx="24"/>
+  <text class="nl" x="515" y="330" text-anchor="middle">scale+bias</text>
+  <rect class="claim-public" x="410" y="280" width="28" height="28"/>
+  <text class="id-mark id-sat" x="424" y="300" text-anchor="middle">X</text>
+  <rect class="claim-private" x="454" y="280" width="28" height="28"/>
+  <text class="id-mark id-sat" x="468" y="300" text-anchor="middle">T</text>
+  <rect class="claim-private" x="498" y="280" width="28" height="28"/>
+  <text class="id-mark id-sat" x="512" y="300" text-anchor="middle">Y</text>
+
+  <rect class="node" x="690" y="300" width="150" height="48" rx="24"/>
+  <text class="nl" x="765" y="330" text-anchor="middle">shift</text>
+  <rect class="claim-public" x="708" y="280" width="28" height="28"/>
+  <text class="id-mark id-sat" x="722" y="300" text-anchor="middle">Y</text>
+  <rect class="claim-private" x="752" y="280" width="28" height="28"/>
+  <text class="id-mark id-sat" x="766" y="300" text-anchor="middle">W</text>
+  <text class="small" x="380" y="392">execution plan &#183; two dispatches; shift is rejected because it reads another thread's Y</text>
+</svg>

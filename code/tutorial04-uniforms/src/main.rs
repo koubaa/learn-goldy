@@ -1,10 +1,10 @@
 //! Chapter 4 — Uniforms via the deposit exchange.
 //!
-//! Record an upload scheme once; each frame write new bytes and submit.
+//! Record an upload scheme once; each frame tender new bytes and submit.
 
 use goldy::{
-    shaders, Buffer, BufferFlags, BufferKind, Color, DepositTarget, DepositTransaction, Instance, LayoutCheckable,
-    Lease, LeaseRenderTarget, MemoryExchange, NodeAccess, RenderPipeline, RenderPipelineDesc, RequestAdapterOptions,
+    shaders, Buffer, BufferFlags, BufferKind, Color, DepositTarget, DepositTransaction, Instance, Lease,
+    LeaseRenderTarget, MemoryExchange, NodeAccess, RenderPipeline, RenderPipelineDesc, RequestAdapterOptions,
     RuntimeDescriptor, Scheme, ShaderModule, SurfaceConfig, SurfaceExchange, TargetLoad, Texture, TextureFormat,
     Transaction, VertexBufferLayout,
 };
@@ -14,12 +14,10 @@ use std::time::Instant;
 use winit::dpi::PhysicalSize;
 use winit::window::Window;
 
-#[repr(C)]
-#[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable, LayoutCheckable)]
+#[goldy::gpu]
 struct TimeUniforms {
     time: f32,
 }
-impl goldy::StructuredBufferElement for TimeUniforms {}
 
 struct App {
     ctx: Option<goldy::Context>,
@@ -130,14 +128,7 @@ impl Scene for App {
             (None, Some(capture), Some(readback), CaptureDump::format(), w, h)
         };
 
-        let shader = ShaderModule::from_slang_with_options(
-            &device,
-            shaders::GRADIENT,
-            &[],
-            &[],
-            Default::default(),
-            &[TimeUniforms::LAYOUT_CHECK],
-        )?;
+        let shader = ShaderModule::from_slang_with_gpu_types(&device, shaders::GRADIENT, &[TimeUniforms::GPU_TYPE])?;
         let pipeline = Self::create_pipeline(&device, &shader, format)?;
         let uniform = device.acquire_buffer_sized::<TimeUniforms>(1, BufferKind::Broadcast, BufferFlags::empty())?;
 
@@ -150,7 +141,7 @@ impl Scene for App {
         let mut upload_scheme = Scheme::new(&ctx);
         let uniform_deposit = MemoryExchange::new(&ctx).bind_deposit(
             &mut upload_scheme,
-            DepositTarget::buffer(&uniform, std::mem::size_of::<TimeUniforms>() as u64),
+            DepositTarget::buffer_elements::<TimeUniforms>(&uniform, 1),
         )?;
         // ANCHOR_END: deposit
 
@@ -178,10 +169,7 @@ impl Scene for App {
             .unwrap_or_else(|| self.start.elapsed().as_secs_f32());
         let uniforms = TimeUniforms { time };
         // ANCHOR: write
-        self.uniform_deposit
-            .as_ref()
-            .unwrap()
-            .write(0, bytemuck::bytes_of(&uniforms))?;
+        (self.uniform_deposit.as_ref().unwrap() << &uniforms)?;
         self.upload_scheme.as_mut().unwrap().submit()?;
         // ANCHOR_END: write
 

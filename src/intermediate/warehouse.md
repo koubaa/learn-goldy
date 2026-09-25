@@ -6,13 +6,9 @@ Goal: see the two pools. Retained parcels live across dispatches (flat
 warehouse). Transient / leased memory is managed with the dispatch (tilted
 region; the crease is the frontier).
 
-<img src="../figures/13-ekrano-vram-grow.svg" alt="VRAM stills and blurs" />
-
-A **still** during a dispatch shows letters only on current owners. A
-**blur** over a frame carries every letter that appeared. Ekrano allocates
-the blur: it preallocates scratch and parks it so cells do not bounce
-through the pool while `buffer_sizes` matches. A mismatch releases the set;
-J can land in the span I abandoned.
+This crate leases a color target and a scratch buffer. The Ekrano warehouse
+stills (`13-ekrano-vram-grow.svg`) belong to
+[A real frame — Ekrano](../fondaco/ekrano.md), not to this clear pass.
 
 ```rust
 {{#include ../../code/tutorial15-warehouse/src/main.rs:lease}}
@@ -42,5 +38,5 @@ re-inits. Watch committed growth. Put the return back.
 
 ## Next
 
-[Your first compute scheme](../compute/first-compute.md) or
+[The same kernel in Slang](../compute/first-compute.md) or
 [A real frame — Ekrano](../fondaco/ekrano.md).

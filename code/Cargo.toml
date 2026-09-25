@@ -2,7 +2,7 @@
 resolver = "2"
 members = [
     "common",
-    "tutorial01-window",
+    "tutorial01-add",
     "tutorial02-scheme",
     "tutorial03-parcels",
     "tutorial04-uniforms",
@@ -20,7 +20,11 @@ members = [
     "tutorial16-compute",
     "tutorial17-ops",
     "tutorial18-cpu",
-    "tutorial19-kernels",
+    "tutorial19-tensors",
+    "tutorial20-fused-kernel",
+    "tutorial21-auto-fusion",
+    "tutorial22-temporaries",
+    "tutorial23-semantic-fusion",
 ]
 
 [workspace.package]

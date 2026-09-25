@@ -17,7 +17,7 @@ Requires [mdBook](https://rust-lang.github.io/mdBook/).
 From `code/`:
 
 ```bash
-cargo run -p tutorial01-window
+cargo run -p tutorial01-add
 cargo run -p tutorial03-parcels
 ```
 
@@ -36,10 +36,11 @@ cargo run -p tutorial03-parcels
 | `src/` | mdBook pages |
 | `src/figures/` | Scheme figures (Fondaco notation) |
 | `code/` | Cargo workspace; one binary crate per chapter |
-| `code/common/` | Shared window / capture helpers |
+| `code/common/` | Shared window, capture, and fusion-report helpers |
 | `code/shaders/` | Slang sources included by the chapters |
 
-`goldy` is expected at `../goldy` (this workspace lives next to it under `kob3/`).
+`goldy` is expected at `../goldy` (this workspace lives next to it under `kob3/`),
+on the `benchmark` branch for the tensor and kernel fusion chapters.
 
 ## Check
 

@@ -81,10 +81,9 @@
   <text class="rec" x="24" y="116">Render pass &quot;particles&quot;:</text>
   <text class="rec" x="40" y="136">target C: clear</text>
   <text class="rec" x="40" y="156">Draw 1:</text>
-  <text class="rec" x="56" y="176">read A</text>
-  <text class="rec" x="56" y="196">read B</text>
+  <text class="rec" x="56" y="176">read B</text>
   <text class="rec" x="24" y="224">SurfaceExchange:</text>
-  <text class="rec" x="40" y="244">withdraw C</text>
+  <text class="rec" x="40" y="244">present C</text>
 
   <line class="split" x1="360" y1="24" x2="360" y2="474"/>
 

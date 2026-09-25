@@ -13,15 +13,13 @@ use winit::window::Window;
 const GRID: u32 = 12;
 const NUM: u32 = GRID * GRID;
 
-#[repr(C)]
-#[derive(Clone, Copy, bytemuck::Pod, bytemuck::Zeroable)]
+#[goldy::gpu]
 struct QuadInstance {
     position: [f32; 2],
     rotation: f32,
     scale: f32,
     color: [f32; 4],
 }
-impl goldy::StructuredBufferElement for QuadInstance {}
 
 struct App {
     ctx: Option<goldy::Context>,
@@ -143,7 +141,11 @@ impl Scene for App {
         let instances = device.acquire_buffer_with_data(&quads, BufferKind::Scattered)?;
         // ANCHOR_END: instances
 
-        let shader = ShaderModule::from_slang(&device, include_str!("../../shaders/instancing_render.slang"))?;
+        let shader = ShaderModule::from_slang_with_gpu_types(
+            &device,
+            include_str!("../../shaders/instancing_render.slang"),
+            &[QuadInstance::GPU_TYPE],
+        )?;
         let pipeline = Self::create_pipeline(&device, &shader, format)?;
         let mut scheme = Scheme::new(&ctx);
         let scene_rt = ctx.lease_render_target(width.max(1), height.max(1), format, None)?;

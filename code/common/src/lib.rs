@@ -9,8 +9,8 @@
 //! `HEIGHT` (default 640×480).
 
 use goldy::{
-    Lease, LeaseRenderTarget, RenderPipeline, RenderPipelineDesc, Runtime, Scheme, ShaderModule, Submission,
-    SurfaceExchange, Texture, TextureFlags, TextureFormat, TextureKind, Transaction,
+    FusionRegionStatus, Lease, LeaseRenderTarget, RenderPipeline, RenderPipelineDesc, Runtime, Scheme, ShaderModule,
+    Submission, SurfaceExchange, Texture, TextureFlags, TextureFormat, TextureKind, Transaction,
 };
 use std::fs::File;
 use std::io::{BufWriter, Write};
@@ -31,6 +31,46 @@ pub fn init_tracing() {
                 .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("warn")),
         )
         .try_init();
+}
+
+// ANCHOR: settle
+/// Submit `scheme` until automatic fusion has no fused pipeline left compiling.
+/// Returns the number of submits. The recorded dispatches run meanwhile.
+pub fn settle_fusion(scheme: &mut Scheme) -> anyhow::Result<u32> {
+    for frame in 1..=1000 {
+        drop(scheme.submit()?);
+        let compiling = scheme
+            .fusion_report()
+            .regions
+            .iter()
+            .any(|r| r.status == FusionRegionStatus::Compiling);
+        if frame >= 3 && !compiling {
+            return Ok(frame);
+        }
+        std::thread::sleep(Duration::from_millis(1));
+    }
+    anyhow::bail!("fused pipelines were still compiling after 1000 submits")
+}
+// ANCHOR_END: settle
+
+/// Print each fused region and each run that stopped short.
+pub fn print_fusion_report(scheme: &Scheme) {
+    let report = scheme.fusion_report();
+    for region in &report.regions {
+        let labels: Vec<String> = region.labels.iter().map(ToString::to_string).collect();
+        println!(
+            "region [{}]: {:?}, {:?}, forwarded {}, elided {}",
+            labels.join(" + "),
+            region.tier,
+            region.status,
+            region.forwarded,
+            region.elided
+        );
+    }
+    for rejected in &report.rejected {
+        let labels: Vec<String> = rejected.labels.iter().map(ToString::to_string).collect();
+        println!("rejected [{}]: {}", labels.join(" + "), rejected.reason);
+    }
 }
 
 pub fn hidden_window(title: impl Into<String>, width: u32, height: u32) -> WindowAttributes {

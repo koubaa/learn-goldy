@@ -13,7 +13,8 @@ Start with [Figure conventions](../figure-conventions.md). Then:
 5. Exchanges are triangles on the box, not extra nodes. The white circle
    is foreign.
 
-Worked example: [Ekrano](./ekrano.md). Practice: redraw
-`02-particles-satellites` from the recording in
-[Compute meets graphics](../intermediate/particles.md) without looking at
-the right-hand graph.
+Worked example: [Ekrano](./ekrano.md). Practice: redraw chapter 1's
+[`add.svg`](../figures/add.svg) from the recording in
+[Your first Goldy program](../beginner/first-program.md) without looking
+at the right-hand graph. Then try
+[Compute meets graphics](../intermediate/particles.md).

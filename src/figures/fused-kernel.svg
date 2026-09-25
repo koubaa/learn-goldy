@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 430"
+     role="img" aria-labelledby="title desc">
+  <title id="title">scale and bias unfused, then as one FusedKernel dispatch</title>
+  <desc id="desc">Chapter 20 crate tutorial20-fused-kernel. Scheme 1 records scale, which reads X and writes T, then bias, which reads T and writes Y; a scheduling arrow joins them. Scheme 2 records one fused dispatch scale+bias that reads X, read-writes T and writes Y. T is still stored; its value is forwarded in a register inside each thread. The host takes T and Y from both schemes.</desc>
+  <style>
+    .bg { fill: #f0f0f0; }
+    .rec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 13px; fill: #1a1a1a; }
+    .nl { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; fill: #1a1a1a; }
+    .small { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; fill: #5c5c5c; }
+    .id-mark { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+    .id-sat { fill: #f4f4f4; }
+    .split { stroke: #b0b0b0; stroke-width: 1; }
+    .scheme { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .exch { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign { fill: #ffffff; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign-mark { fill: #1a1a1a; }
+    .node { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .claim-public { fill: #3a9a5c; stroke: #1d4a2e; stroke-width: 1.75; }
+    .claim-private { fill: #c94a4a; stroke: #6b1f1f; stroke-width: 1.75; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1c1c1c; }
+      .rec, .nl { fill: #e8e8e8; }
+      .small { fill: #a0a0a0; }
+      .split { stroke: #666; }
+      .scheme { stroke: #c8c8c8; }
+      .exch { fill: #2a2a2a; stroke: #c8c8c8; }
+      .foreign { fill: #ffffff; stroke: #c8c8c8; }
+      .foreign-mark { fill: #1a1a1a; }
+      .node { fill: #2a2a2a; stroke: #c8c8c8; }
+      .arrow { stroke: #c8c8c8; }
+      .claim-public { fill: #4cba72; stroke: #b8f0c8; }
+      .claim-private { fill: #e06666; stroke: #ffc0c0; }
+      .id-sat { fill: #f4f4f4; }
+      .ah { fill: #c8c8c8; }
+    }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path class="ah" d="M0,0 L8,4 L0,8 z" fill="#3d3d3d"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1020" height="430"/>
+
+  <text class="rec" x="24" y="48">Scheme 1:</text>
+  <text class="rec" x="24" y="72">Dispatch &quot;scale&quot;:</text>
+  <text class="rec" x="40" y="92">read X, write T</text>
+  <text class="rec" x="24" y="116">Dispatch &quot;bias&quot;:</text>
+  <text class="rec" x="40" y="136">read T, write Y</text>
+  <text class="rec" x="24" y="164">Host: take T, Y</text>
+
+  <text class="rec" x="24" y="244">Scheme 2:</text>
+  <text class="rec" x="24" y="268">FusedKernel &quot;scale+bias&quot;:</text>
+  <text class="rec" x="40" y="288">read X</text>
+  <text class="rec" x="40" y="308">read-write T</text>
+  <text class="rec" x="40" y="328">write Y</text>
+  <text class="rec" x="24" y="356">Host: take T, Y</text>
+
+  <line class="split" x1="330" y1="24" x2="330" y2="406"/>
+
+  <line class="arrow" x1="560" y1="134" x2="618" y2="134" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="780" y1="134" x2="888" y2="134" marker-end="url(#arrowhead)"/>
+  <rect class="scheme" x="360" y="36" width="540" height="170"/>
+  <polygon class="exch" points="888,110 888,158 936,134"/>
+  <circle class="foreign" cx="972" cy="114" r="16"/>
+  <text class="id-mark foreign-mark" x="972" y="119" text-anchor="middle">T</text>
+  <circle class="foreign" cx="972" cy="156" r="16"/>
+  <text class="id-mark foreign-mark" x="972" y="161" text-anchor="middle">Y</text>
+
+  <rect class="node" x="400" y="110" width="160" height="48" rx="24"/>
+  <text class="nl" x="480" y="140" text-anchor="middle">scale</text>
+  <rect class="claim-public" x="420" y="90" width="28" height="28"/>
+  <text class="id-mark id-sat" x="434" y="110" text-anchor="middle">X</text>
+  <rect class="claim-private" x="464" y="90" width="28" height="28"/>
+  <text class="id-mark id-sat" x="478" y="110" text-anchor="middle">T</text>
+
+  <rect class="node" x="620" y="110" width="160" height="48" rx="24"/>
+  <text class="nl" x="700" y="140" text-anchor="middle">bias</text>
+  <rect class="claim-public" x="640" y="90" width="28" height="28"/>
+  <text class="id-mark id-sat" x="654" y="110" text-anchor="middle">T</text>
+  <rect class="claim-private" x="684" y="90" width="28" height="28"/>
+  <text class="id-mark id-sat" x="698" y="110" text-anchor="middle">Y</text>
+  <text class="small" x="380" y="194">scheme 1 &#183; two dispatches</text>
+
+  <line class="arrow" x1="680" y1="330" x2="888" y2="330" marker-end="url(#arrowhead)"/>
+  <rect class="scheme" x="360" y="232" width="540" height="170"/>
+  <polygon class="exch" points="888,306 888,354 936,330"/>
+  <circle class="foreign" cx="972" cy="310" r="16"/>
+  <text class="id-mark foreign-mark" x="972" y="315" text-anchor="middle">T</text>
+  <circle class="foreign" cx="972" cy="352" r="16"/>
+  <text class="id-mark foreign-mark" x="972" y="357" text-anchor="middle">Y</text>
+
+  <rect class="node" x="440" y="306" width="240" height="48" rx="24"/>
+  <text class="nl" x="560" y="336" text-anchor="middle">scale+bias</text>
+  <rect class="claim-public" x="460" y="286" width="28" height="28"/>
+  <text class="id-mark id-sat" x="474" y="306" text-anchor="middle">X</text>
+  <rect class="claim-private" x="504" y="286" width="28" height="28"/>
+  <text class="id-mark id-sat" x="518" y="306" text-anchor="middle">T</text>
+  <rect class="claim-private" x="548" y="286" width="28" height="28"/>
+  <text class="id-mark id-sat" x="562" y="306" text-anchor="middle">Y</text>
+  <text class="small" x="380" y="390">scheme 2 &#183; one dispatch; T is still stored, and bias reads it from a register</text>
+</svg>

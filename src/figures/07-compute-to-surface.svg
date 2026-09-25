@@ -71,7 +71,7 @@
   <text class="rec" x="40" y="84">read A</text>
   <text class="rec" x="40" y="104">write B</text>
   <text class="rec" x="24" y="136">SurfaceExchange:</text>
-  <text class="rec" x="40" y="156">withdraw B</text>
+  <text class="rec" x="40" y="156">present B</text>
 
   <line class="split" x1="340" y1="28" x2="340" y2="354"/>
 

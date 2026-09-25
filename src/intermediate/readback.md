@@ -1,13 +1,14 @@
-# Readback: the withdraw exchange
+# Readback
 
 **Crate:** `tutorial12-readback`
 
-Goal: observe parcel bytes on the host. Withdraw is egress: a foreign
-artifact (a `Vec<u8>`) derived from letter `A`, not `A` itself.
+Goal: observe parcel bytes on the host. You already did this in chapter 1
+with `take::<f32>()`. Here the producer is a Slang fill, and the figures
+spell the scheduling.
 
-<img src="../figures/11-readback.svg" alt="Fill then withdraw" />
+<img src="../figures/11-readback.svg" alt="Fill then host take of A" />
 
-<img src="../figures/21-exchange-seq-withdraw.svg" alt="Withdraw across two submits" />
+<img src="../figures/21-exchange-seq-withdraw.svg" alt="Host take across two submits" />
 
 <img src="../figures/22-exchange-seq-surface.svg" alt="Surface copy sequence" />
 
@@ -25,11 +26,9 @@ let mut submission = scheme.submit()?;
 let view = (&mut submission >> &*data).take::<u32>()?;
 ```
 
-There is no `bind_withdraw` on the scheme. Settlement waits until `data` has
-no later GPU writer. Dropping a `PendingHostRead` without `take` is a no-op.
-`HostView` holds a public CPU claim until it is dropped.
-
-Surface present (figure 22) uses the same operator with a `Transaction`.
+There is no `bind_withdraw` on the scheme. Dropping a `PendingHostRead`
+without `take` is a no-op. `HostView` holds a public CPU claim until it is
+dropped.
 
 ## Run
 

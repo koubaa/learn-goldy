@@ -2,19 +2,6 @@
 
 import goldy_exp;
 
-struct QuadInstance {
-    float2 position;
-    float rotation;
-    float scale;
-    float4 color;
-};
-
-struct AnimParams {
-    float time;
-    float delta_time;
-    uint total_instances;
-    uint _pad;
-};
 
 float3 hsv_to_rgb(float h, float s, float v) {
     float4 K = float4(1.0, 2.0/3.0, 1.0/3.0, 3.0);

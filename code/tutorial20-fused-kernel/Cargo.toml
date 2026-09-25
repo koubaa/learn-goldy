@@ -1,0 +1,11 @@
+[package]
+name = "tutorial20-fused-kernel"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+learn-goldy-common.workspace = true
+goldy.workspace = true
+anyhow.workspace = true

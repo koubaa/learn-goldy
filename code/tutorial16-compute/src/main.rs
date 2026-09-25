@@ -1,4 +1,4 @@
-//! Chapter 16 — First compute scheme: double a buffer, withdraw the result.
+//! Chapter 16 — The chapter 1 shape in Slang: double a buffer, take the result.
 
 use goldy::{
     BufferKind, ComputePipeline, Instance, NodeAccess, RequestAdapterOptions, RuntimeDescriptor, Scheme, ShaderModule,

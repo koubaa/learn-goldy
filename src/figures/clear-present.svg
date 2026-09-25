@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 280"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Clear-and-present recording and derived scheme</title>
+  <desc id="desc">Chapter 2 crate tutorial02-scheme. Recording: render pass clear with inaugural target C, then SurfaceExchange present of C. Derived: one-draw-less cluster that is only a clear, egress triangle, foreign C. No sampled texture.</desc>
+  <style>
+    .bg { fill: #f0f0f0; }
+    .rec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 13px; fill: #1a1a1a; }
+    .nl { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; fill: #1a1a1a; }
+    .small { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; fill: #5c5c5c; }
+    .id-mark { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+    .id-lit { fill: #1a1a1a; }
+    .split { stroke: #b0b0b0; stroke-width: 1; }
+    .scheme { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .exch { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign { fill: #ffffff; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign-mark { fill: #1a1a1a; }
+    .cluster { fill: #e8e8e8; stroke: #3d3d3d; stroke-width: 1.75; }
+    .arrow { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .claim-inaugural { fill: #e0b01a; stroke: #7a5c08; stroke-width: 1.75; stroke-dasharray: 4 2.5; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1c1c1c; }
+      .rec, .nl { fill: #e8e8e8; }
+      .small { fill: #a0a0a0; }
+      .split { stroke: #666; }
+      .scheme { stroke: #c8c8c8; }
+      .exch { fill: #2a2a2a; stroke: #c8c8c8; }
+      .foreign { fill: #ffffff; stroke: #c8c8c8; }
+      .foreign-mark { fill: #1a1a1a; }
+      .cluster { fill: #242424; stroke: #c8c8c8; }
+      .arrow { stroke: #c8c8c8; }
+      .claim-inaugural { fill: #e8c03a; stroke: #ffe9a0; }
+      .id-lit { fill: #1a1a1a; }
+      .ah { fill: #c8c8c8; }
+    }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path class="ah" d="M0,0 L8,4 L0,8 z" fill="#3d3d3d"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="980" height="280"/>
+
+  <text class="rec" x="24" y="56">Render pass "clear":</text>
+  <text class="rec" x="40" y="76">target C: clear</text>
+  <text class="rec" x="24" y="112">SurfaceExchange:</text>
+  <text class="rec" x="40" y="132">present C</text>
+
+  <line class="split" x1="340" y1="28" x2="340" y2="252"/>
+
+  <line class="arrow" x1="700" y1="122" x2="788" y2="122" marker-end="url(#arrowhead)"/>
+
+  <rect class="scheme" x="400" y="48" width="400" height="168"/>
+  <polygon class="exch" points="788,98 788,146 836,122"/>
+  <circle class="foreign" cx="872" cy="122" r="16"/>
+  <text class="id-mark foreign-mark" x="872" y="127" text-anchor="middle">C</text>
+  <text class="small" x="788" y="168">take()</text>
+
+  <rect class="cluster" x="440" y="72" width="240" height="112" rx="10"/>
+  <polygon class="claim-inaugural" points="644,116 628,144 660,144"/>
+  <text class="id-mark id-lit" x="644" y="138" text-anchor="middle">C</text>
+  <text class="nl" x="540" y="128" text-anchor="middle">clear</text>
+  <text class="small" x="456" y="168">tutorial02-scheme</text>
+</svg>

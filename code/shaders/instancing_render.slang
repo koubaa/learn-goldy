@@ -2,12 +2,6 @@
 
 import goldy_exp;
 
-struct QuadInstance {
-    float2 position;
-    float rotation;
-    float scale;
-    float4 color;
-};
 
 struct VSOutput {
     float4 position : SV_Position;

@@ -83,10 +83,9 @@
   <text class="rec" x="24" y="116">Render pass &quot;particles&quot;:</text>
   <text class="rec" x="40" y="136">target C: clear</text>
   <text class="rec" x="40" y="156">Draw 1:</text>
-  <text class="rec" x="56" y="176">read A</text>
-  <text class="rec" x="56" y="196">read B</text>
+  <text class="rec" x="56" y="176">read B</text>
   <text class="rec" x="24" y="224">SurfaceExchange:</text>
-  <text class="rec" x="40" y="244">withdraw C</text>
+  <text class="rec" x="40" y="244">present C</text>
 
   <line class="split" x1="360" y1="24" x2="360" y2="394"/>
 
@@ -110,8 +109,6 @@
   <text class="nl" x="744" y="148" text-anchor="middle">1 draw</text>
   <rect class="claim-public" x="660" y="96" width="28" height="28"/>
   <text class="id-mark id-sat" x="674" y="116" text-anchor="middle">B</text>
-  <rect class="claim-public" x="692" y="96" width="28" height="28"/>
-  <text class="id-mark id-sat" x="706" y="116" text-anchor="middle">A</text>
   <polygon class="claim-inaugural" points="884,128 868,156 900,156"/>
   <text class="id-mark id-lit" x="884" y="150" text-anchor="middle">C</text>
   <text class="small" x="644" y="204">particles</text>

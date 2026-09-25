@@ -2,7 +2,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 410"
      role="img" aria-labelledby="title desc">
   <title id="title">Particles recording and derived scheme</title>
-  <desc id="desc">Recording on the left. Derived graph on the right: compute pill then a one-draw render cluster that egresses C. Private B then public B infers the arrow; A is public on both; C is inaugural on the cluster rail. VRAM under the scheme is one heap: A and B buffers, C the output, with a free span and padding.</desc>
+  <desc id="desc">Chapter 9 crate tutorial09-particles. Recording on the left. Derived graph: compute pill then a one-draw render cluster that egresses C. Private B then public B infers the arrow. A is public on compute only. C is inaugural on the cluster rail.</desc>
   <style>
     .bg { fill: #f0f0f0; }
     .rec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 12px; fill: #1a1a1a; }
@@ -83,10 +83,9 @@
   <text class="rec" x="24" y="116">Render pass &quot;particles&quot;:</text>
   <text class="rec" x="40" y="136">target C: clear</text>
   <text class="rec" x="40" y="156">Draw 1:</text>
-  <text class="rec" x="56" y="176">read A</text>
-  <text class="rec" x="56" y="196">read B</text>
+  <text class="rec" x="56" y="176">read B</text>
   <text class="rec" x="24" y="224">SurfaceExchange:</text>
-  <text class="rec" x="40" y="244">withdraw C</text>
+  <text class="rec" x="40" y="244">present C</text>
 
   <line class="split" x1="360" y1="24" x2="360" y2="394"/>
 
@@ -110,8 +109,6 @@
   <text class="nl" x="756" y="148" text-anchor="middle">1 draw</text>
   <rect class="claim-public" x="672" y="96" width="28" height="28"/>
   <text class="id-mark id-sat" x="686" y="116" text-anchor="middle">B</text>
-  <rect class="claim-public" x="716" y="96" width="28" height="28"/>
-  <text class="id-mark id-sat" x="730" y="116" text-anchor="middle">A</text>
   <polygon class="claim-inaugural" points="896,128 880,156 912,156"/>
   <text class="id-mark id-lit" x="896" y="150" text-anchor="middle">C</text>
   <text class="small" x="656" y="204">particles</text>

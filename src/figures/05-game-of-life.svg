@@ -77,23 +77,23 @@
 
   <text class="rec" x="24" y="48">Dispatch &quot;game_of_life&quot;:</text>
   <text class="rec" x="40" y="68">read A</text>
-  <text class="rec" x="40" y="88">write B</text>
+  <text class="rec" x="40" y="88">overwrite B</text>
   <text class="rec" x="24" y="116">Render pass &quot;game_of_life_render&quot;:</text>
   <text class="rec" x="40" y="136">target C: discard</text>
   <text class="rec" x="40" y="156">Draw 1:</text>
   <text class="rec" x="56" y="176">read B</text>
   <text class="rec" x="24" y="204">SurfaceExchange:</text>
-  <text class="rec" x="40" y="224">withdraw C</text>
+  <text class="rec" x="40" y="224">present C</text>
 
   <text class="rec" x="24" y="292">Dispatch &quot;game_of_life&quot;:</text>
   <text class="rec" x="40" y="312">read B</text>
-  <text class="rec" x="40" y="332">write A</text>
+  <text class="rec" x="40" y="332">overwrite A</text>
   <text class="rec" x="24" y="360">Render pass &quot;game_of_life_render&quot;:</text>
   <text class="rec" x="40" y="380">target C: discard</text>
   <text class="rec" x="40" y="400">Draw 1:</text>
   <text class="rec" x="56" y="420">read A</text>
   <text class="rec" x="24" y="448">SurfaceExchange:</text>
-  <text class="rec" x="40" y="468">withdraw C</text>
+  <text class="rec" x="40" y="468">present C</text>
 
   <line class="split" x1="360" y1="24" x2="360" y2="564"/>
 

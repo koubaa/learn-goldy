@@ -33,7 +33,7 @@ fn main() -> anyhow::Result<()> {
     let mut scheme = Scheme::new(&ctx);
     scheme
         .node("fill", &pipeline)
-        .with_parcel(&data, NodeAccess::Write)
+        .with_parcel(&data, NodeAccess::Overwrite)
         .dispatch((N as u32).div_ceil(64), 1, 1);
     let mut submission = scheme.submit()?;
     let view = (&mut submission >> &*data).take::<u32>()?;

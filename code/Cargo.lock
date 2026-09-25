@@ -1790,14 +1790,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d2df906b07856748fa3f6e0ad0cbaa047052d4a7dd609e231c4f72cee8c36f31"
 
 [[package]]
-name = "tutorial01-window"
+name = "tutorial01-add"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "bytemuck",
  "goldy",
  "learn-goldy-common",
- "winit",
 ]
 
 [[package]]
@@ -1988,14 +1986,48 @@ dependencies = [
 ]
 
 [[package]]
-name = "tutorial19-kernels"
+name = "tutorial19-tensors"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "bytemuck",
  "goldy",
  "learn-goldy-common",
- "winit",
+]
+
+[[package]]
+name = "tutorial20-fused-kernel"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "goldy",
+ "learn-goldy-common",
+]
+
+[[package]]
+name = "tutorial21-auto-fusion"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "goldy",
+ "learn-goldy-common",
+]
+
+[[package]]
+name = "tutorial22-temporaries"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "goldy",
+ "learn-goldy-common",
+]
+
+[[package]]
+name = "tutorial23-semantic-fusion"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "goldy",
+ "learn-goldy-common",
 ]
 
 [[package]]

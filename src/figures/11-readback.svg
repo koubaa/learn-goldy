@@ -64,9 +64,9 @@
   <rect class="bg" x="0" y="0" width="960" height="370"/>
 
   <text class="rec" x="24" y="72">Dispatch &quot;fill&quot;:</text>
-  <text class="rec" x="40" y="92">write A</text>
-  <text class="rec" x="24" y="124">MemoryExchange:</text>
-  <text class="rec" x="40" y="144">withdraw A</text>
+  <text class="rec" x="40" y="92">overwrite A</text>
+  <text class="rec" x="24" y="124">Host:</text>
+  <text class="rec" x="40" y="144">take A</text>
 
   <line class="split" x1="320" y1="28" x2="320" y2="354"/>
 

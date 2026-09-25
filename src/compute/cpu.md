@@ -35,7 +35,7 @@ void cs_main(Scattered<uint> data, ThreadId tid) {
 ```
 
 The mailbox is runtime-owned, not a merchant parcel. See
-[yielding-scripts](https://github.com/koubaa/goldy/blob/llama3-support/docs/src/programming-model/yielding-scripts.md)
+[yielding-scripts](https://github.com/koubaa/goldy/blob/benchmark/docs/src/programming-model/yielding-scripts.md)
 in Goldy.
 
 ## Run
@@ -46,9 +46,9 @@ cargo run -p tutorial18-cpu
 
 ## Challenge
 
-Rewrite `integrate` as `#[goldy::compute]` (next chapter) and keep the
-`with_parcel` claims identical.
+Rewrite `integrate` as a `#[goldy::compute]` kernel like the one in
+[chapter 1](../beginner/first-program.md) and keep the claims identical.
 
 ## Next
 
-[Rust compute kernels and tensors](./kernels.md)
+[Tensors and views](../fusion/tensors.md)

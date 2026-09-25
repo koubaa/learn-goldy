@@ -45,7 +45,8 @@ if [[ "${LEARN_GOLDY_CAPTURE:-}" == "1" ]]; then
   done
 
   echo "== headless compute chapters =="
-  for crate in tutorial01-window tutorial12-readback tutorial14-ledger tutorial16-compute tutorial17-ops tutorial18-cpu tutorial19-kernels; do
+  for crate in tutorial01-add tutorial12-readback tutorial14-ledger tutorial16-compute tutorial17-ops tutorial18-cpu \
+    tutorial19-tensors tutorial20-fused-kernel tutorial21-auto-fusion tutorial22-temporaries tutorial23-semantic-fusion; do
     echo "running $crate"
     GOLDY_EXAMPLE_CAPTURE=1 cargo run --manifest-path code/Cargo.toml -p "$crate"
   done

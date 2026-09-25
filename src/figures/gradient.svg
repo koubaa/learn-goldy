@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 300"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Gradient pass with a deposit of uniform A</title>
+  <desc id="desc">Chapter 4 crate tutorial04-uniforms. Ingress triangle deposits host bytes into A. Render pass gradient reads A and clears inaugural C, then presents C. A is Broadcast; the draw does not re-record when time changes.</desc>
+  <style>
+    .bg { fill: #f0f0f0; }
+    .rec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 13px; fill: #1a1a1a; }
+    .nl { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; fill: #1a1a1a; }
+    .small { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; fill: #5c5c5c; }
+    .id-mark { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+    .id-lit { fill: #1a1a1a; }
+    .id-sat { fill: #f4f4f4; }
+    .split { stroke: #b0b0b0; stroke-width: 1; }
+    .scheme { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .exch { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign { fill: #ffffff; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign-mark { fill: #1a1a1a; }
+    .cluster { fill: #e8e8e8; stroke: #3d3d3d; stroke-width: 1.75; }
+    .cluster-layer { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .claim-public { fill: #3a9a5c; stroke: #1d4a2e; stroke-width: 1.75; }
+    .claim-inaugural { fill: #e0b01a; stroke: #7a5c08; stroke-width: 1.75; stroke-dasharray: 4 2.5; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1c1c1c; }
+      .rec, .nl { fill: #e8e8e8; }
+      .small { fill: #a0a0a0; }
+      .split { stroke: #666; }
+      .scheme { stroke: #c8c8c8; }
+      .exch { fill: #2a2a2a; stroke: #c8c8c8; }
+      .foreign { fill: #ffffff; stroke: #c8c8c8; }
+      .foreign-mark { fill: #1a1a1a; }
+      .cluster { fill: #242424; stroke: #c8c8c8; }
+      .cluster-layer { fill: #2a2a2a; stroke: #c8c8c8; }
+      .arrow { stroke: #c8c8c8; }
+      .claim-public { fill: #4cba72; stroke: #b8f0c8; }
+      .claim-inaugural { fill: #e8c03a; stroke: #ffe9a0; }
+      .id-lit { fill: #1a1a1a; }
+      .id-sat { fill: #f4f4f4; }
+      .ah { fill: #c8c8c8; }
+    }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path class="ah" d="M0,0 L8,4 L0,8 z" fill="#3d3d3d"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="980" height="300"/>
+
+  <text class="rec" x="24" y="44">MemoryExchange:</text>
+  <text class="rec" x="40" y="64">deposit A</text>
+  <text class="rec" x="24" y="96">Render pass "gradient":</text>
+  <text class="rec" x="40" y="116">target C: clear</text>
+  <text class="rec" x="40" y="136">Draw 1:</text>
+  <text class="rec" x="56" y="156">read A</text>
+  <text class="rec" x="24" y="188">SurfaceExchange:</text>
+  <text class="rec" x="40" y="208">present C</text>
+
+  <line class="split" x1="340" y1="24" x2="340" y2="276"/>
+
+  <polygon class="exch" points="400,106 352,130 400,154"/>
+  <line class="arrow" x1="720" y1="130" x2="788" y2="130" marker-end="url(#arrowhead)"/>
+
+  <rect class="scheme" x="400" y="40" width="400" height="196"/>
+  <polygon class="exch" points="788,106 788,154 836,130"/>
+  <circle class="foreign" cx="872" cy="130" r="16"/>
+  <text class="id-mark foreign-mark" x="872" y="135" text-anchor="middle">C</text>
+
+  <rect class="cluster" x="456" y="64" width="260" height="140" rx="10"/>
+  <rect class="cluster-layer" x="472" y="88" width="168" height="52" rx="8"/>
+  <text class="nl" x="556" y="120" text-anchor="middle">1 draw</text>
+  <rect class="claim-public" x="488" y="68" width="28" height="28"/>
+  <text class="id-mark id-sat" x="502" y="88" text-anchor="middle">A</text>
+  <polygon class="claim-inaugural" points="688,104 672,132 704,132"/>
+  <text class="id-mark id-lit" x="688" y="126" text-anchor="middle">C</text>
+  <text class="small" x="472" y="176">gradient</text>
+</svg>

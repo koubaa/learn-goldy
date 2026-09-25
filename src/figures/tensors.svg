@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 360"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Four tensor operations recorded as four dispatches</title>
+  <desc id="desc">Chapter 19 crate tutorial19-tensors. project reads A and X and overwrites Y. shift reads Y and B and writes Y in place. project_t reads A through a transposed view, reads Y, and overwrites Z. total reads Z and writes S. Scheduling arrows follow the Y and Z dependences. The host takes Z and S. Scheme-owned layout metadata parcels are omitted.</desc>
+  <style>
+    .bg { fill: #f0f0f0; }
+    .rec { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace; font-size: 13px; fill: #1a1a1a; }
+    .nl { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; fill: #1a1a1a; }
+    .small { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 11px; fill: #5c5c5c; }
+    .id-mark { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-weight: 700; }
+    .id-lit { fill: #1a1a1a; }
+    .id-sat { fill: #f4f4f4; }
+    .split { stroke: #b0b0b0; stroke-width: 1; }
+    .scheme { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .exch { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign { fill: #ffffff; stroke: #3d3d3d; stroke-width: 1.5; }
+    .foreign-mark { fill: #1a1a1a; }
+    .node { fill: #f4f4f4; stroke: #3d3d3d; stroke-width: 1.5; }
+    .arrow { fill: none; stroke: #3d3d3d; stroke-width: 1.75; }
+    .claim-public { fill: #3a9a5c; stroke: #1d4a2e; stroke-width: 1.75; }
+    .claim-private { fill: #c94a4a; stroke: #6b1f1f; stroke-width: 1.75; }
+    .claim-inaugural { fill: #e0b01a; stroke: #7a5c08; stroke-width: 1.75; stroke-dasharray: 4 2.5; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #1c1c1c; }
+      .rec, .nl { fill: #e8e8e8; }
+      .small { fill: #a0a0a0; }
+      .split { stroke: #666; }
+      .scheme { stroke: #c8c8c8; }
+      .exch { fill: #2a2a2a; stroke: #c8c8c8; }
+      .foreign { fill: #ffffff; stroke: #c8c8c8; }
+      .foreign-mark { fill: #1a1a1a; }
+      .node { fill: #2a2a2a; stroke: #c8c8c8; }
+      .arrow { stroke: #c8c8c8; }
+      .claim-public { fill: #4cba72; stroke: #b8f0c8; }
+      .claim-private { fill: #e06666; stroke: #ffc0c0; }
+      .claim-inaugural { fill: #e8c03a; stroke: #ffe9a0; }
+      .id-lit { fill: #1a1a1a; }
+      .id-sat { fill: #f4f4f4; }
+      .ah { fill: #c8c8c8; }
+    }
+  </style>
+  <defs>
+    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path class="ah" d="M0,0 L8,4 L0,8 z" fill="#3d3d3d"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1220" height="360"/>
+
+  <text class="rec" x="24" y="44">Tensors A [2,3], X [3], B [1]</text>
+  <text class="rec" x="24" y="64">View A^T = transpose(A)</text>
+  <text class="rec" x="24" y="96">Dispatch &quot;project&quot;:</text>
+  <text class="rec" x="40" y="116">read A, X</text>
+  <text class="rec" x="40" y="136">overwrite Y</text>
+  <text class="rec" x="24" y="160">Dispatch &quot;shift&quot;:</text>
+  <text class="rec" x="40" y="180">read Y, B</text>
+  <text class="rec" x="40" y="200">write Y</text>
+  <text class="rec" x="24" y="224">Dispatch &quot;project_t&quot;:</text>
+  <text class="rec" x="40" y="244">read A (as A^T), Y</text>
+  <text class="rec" x="40" y="264">overwrite Z</text>
+  <text class="rec" x="24" y="288">Dispatch &quot;total&quot;:</text>
+  <text class="rec" x="40" y="308">read Z, write S</text>
+  <text class="rec" x="24" y="336">Host: take Z, S</text>
+
+  <line class="split" x1="350" y1="24" x2="350" y2="340"/>
+
+  <line class="arrow" x1="540" y1="174" x2="578" y2="174" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="710" y1="174" x2="748" y2="174" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="880" y1="174" x2="918" y2="174" marker-end="url(#arrowhead)"/>
+  <line class="arrow" x1="1050" y1="174" x2="1088" y2="174" marker-end="url(#arrowhead)"/>
+
+  <rect class="scheme" x="380" y="72" width="720" height="210"/>
+  <polygon class="exch" points="1088,150 1088,198 1136,174"/>
+  <circle class="foreign" cx="1172" cy="154" r="16"/>
+  <text class="id-mark foreign-mark" x="1172" y="159" text-anchor="middle">Z</text>
+  <circle class="foreign" cx="1172" cy="196" r="16"/>
+  <text class="id-mark foreign-mark" x="1172" y="201" text-anchor="middle">S</text>
+
+  <rect class="node" x="410" y="150" width="130" height="48" rx="24"/>
+  <text class="nl" x="475" y="180" text-anchor="middle">project</text>
+  <rect class="claim-public" x="420" y="130" width="28" height="28"/>
+  <text class="id-mark id-sat" x="434" y="150" text-anchor="middle">A</text>
+  <rect class="claim-public" x="454" y="130" width="28" height="28"/>
+  <text class="id-mark id-sat" x="468" y="150" text-anchor="middle">X</text>
+  <rect class="claim-inaugural" x="488" y="130" width="28" height="28"/>
+  <text class="id-mark id-lit" x="502" y="150" text-anchor="middle">Y</text>
+
+  <rect class="node" x="580" y="150" width="130" height="48" rx="24"/>
+  <text class="nl" x="645" y="180" text-anchor="middle">shift</text>
+  <rect class="claim-private" x="590" y="130" width="28" height="28"/>
+  <text class="id-mark id-sat" x="604" y="150" text-anchor="middle">Y</text>
+  <rect class="claim-public" x="624" y="130" width="28" height="28"/>
+  <text class="id-mark id-sat" x="638" y="150" text-anchor="middle">B</text>
+
+  <rect class="node" x="750" y="150" width="130" height="48" rx="24"/>
+  <text class="nl" x="815" y="180" text-anchor="middle">project_t</text>
+  <rect class="claim-public" x="760" y="130" width="28" height="28"/>
+  <text class="id-mark id-sat" x="774" y="150" text-anchor="middle">A</text>
+  <rect class="claim-public" x="794" y="130" width="28" height="28"/>
+  <text class="id-mark id-sat" x="808" y="150" text-anchor="middle">Y</text>
+  <rect class="claim-inaugural" x="828" y="130" width="28" height="28"/>
+  <text class="id-mark id-lit" x="842" y="150" text-anchor="middle">Z</text>
+
+  <rect class="node" x="920" y="150" width="130" height="48" rx="24"/>
+  <text class="nl" x="985" y="180" text-anchor="middle">total</text>
+  <rect class="claim-public" x="930" y="130" width="28" height="28"/>
+  <text class="id-mark id-sat" x="944" y="150" text-anchor="middle">Z</text>
+  <rect class="claim-private" x="964" y="130" width="28" height="28"/>
+  <text class="id-mark id-sat" x="978" y="150" text-anchor="middle">S</text>
+
+  <text class="small" x="410" y="266">tutorial19-tensors &#183; four dispatches; A^T is a view of A, not a copy</text>
+</svg>

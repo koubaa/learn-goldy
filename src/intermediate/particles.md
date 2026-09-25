@@ -5,15 +5,13 @@
 Goal: one scheme, two nodes. Compute updates a particle parcel; a render
 pass reads it and egresses a surface.
 
-<img src="../figures/02-particles-satellites.svg" alt="Particles satellites layout" />
+<img src="../figures/02-particles-satellites.svg" alt="update_particles then particles pass" />
 
-<img src="../figures/03-particles-bipartite.svg" alt="Same graph, bipartite layout" />
-
-<img src="../figures/08-particles-ports.svg" alt="Same graph with exchange ports" />
-
-Three layouts, one derived edge set: `update_particles` (private on `B`,
-public on `A`) precedes `particles` (public on both, inaugural target `C`).
-Layout is presentation. The claims are the invariant.
+One derived edge set: `update_particles` (private on `B`, public on `A`)
+precedes `particles` (public on `B`, inaugural target `C`). Params `A` are
+not claimed by the draw — only by the compute node. Layout variants of this
+same recording live as `03-particles-bipartite.svg` and
+`08-particles-ports.svg`.
 
 ```rust
 {{#include ../../code/tutorial09-particles/src/main.rs:record}}
